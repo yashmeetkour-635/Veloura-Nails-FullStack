@@ -1,0 +1,435 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Glossy Rose Gold - Luxury Press-On Nails | LuxeNail</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Manrope:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#544249",
+              "primary-container": "#aa3d7b",
+              "on-background": "#201a1c",
+              "surface-bright": "#fff8f8",
+              error: "#ba1a1a",
+              tertiary: "#524c50",
+              "primary-fixed": "#ffd8e8",
+              "on-tertiary-container": "#ece2e7",
+              "rose-gold": "#B76E79",
+              "tertiary-container": "#6b6468",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#70343e",
+              "surface-dim": "#e4d7d9",
+              "on-primary-fixed": "#3d0027",
+              "surface-container-high": "#f2e5e8",
+              "on-tertiary": "#ffffff",
+              "inverse-on-surface": "#fbedf0",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#1f1a1e",
+              outline: "#87717a",
+              primary: "#8c2362",
+              "on-primary-fixed-variant": "#821a5a",
+              "tertiary-fixed-dim": "#cdc4c9",
+              "on-tertiary-fixed-variant": "#4b4549",
+              background: "#fff8f8",
+              "surface-container-highest": "#ecdfe2",
+              "on-secondary": "#ffffff",
+              "deep-magenta": "#AA3D7B",
+              "secondary-fixed-dim": "#ffb2bc",
+              "surface-variant": "#ecdfe2",
+              "ivory-base": "#FDF0F8",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#ffd9dd",
+              "primary-fixed-dim": "#ffafd4",
+              surface: "#fff8f8",
+              "on-surface": "#201a1c",
+              "secondary-container": "#feaab6",
+              "on-primary-container": "#ffdce9",
+              "surface-container": "#f8ebed",
+              "on-secondary-fixed": "#3a0915",
+              "inverse-surface": "#362f31",
+              "surface-container-lowest": "#ffffff",
+              secondary: "#8c4b55",
+              "outline-variant": "#d9c0c9",
+              "tertiary-fixed": "#e9e0e5",
+              "inverse-primary": "#ffafd4",
+              "surface-tint": "#a03573",
+              "on-secondary-container": "#7a3c46",
+              "on-primary": "#ffffff",
+              "blush-mist": "#F6EEF2",
+              "surface-container-low": "#fef0f3",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "section-padding-desktop": "80px",
+              gutter: "24px",
+              "container-max-width": "1280px",
+              base: "8px",
+              "section-padding-mobile": "40px",
+            },
+            fontFamily: {
+              "display-lg-mobile": ["Playfair Display"],
+              "headline-md": ["Playfair Display"],
+              button: ["Manrope"],
+              "body-lg": ["Manrope"],
+              "headline-sm": ["Playfair Display"],
+              "display-lg": ["Playfair Display"],
+              "body-md": ["Manrope"],
+              "label-caps": ["Manrope"],
+            },
+            fontSize: {
+              "display-lg-mobile": [
+                "36px",
+                {
+                  lineHeight: "42px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-md": [
+                "32px",
+                { lineHeight: "40px", fontWeight: "600" },
+              ],
+              button: [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-sm": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "600" },
+              ],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "label-caps": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.1em",
+                  fontWeight: "700",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .premium-shadow {
+        box-shadow: 0 10px 30px rgba(170, 61, 123, 0.04);
+      }
+
+      /* 3D Flip Card Styles */
+      .flip-card {
+        background-color: transparent;
+        perspective: 1500px;
+      }
+      .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-style: preserve-3d;
+      }
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+      .flip-card-front,
+      .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .flip-card-back {
+        transform: rotateY(180deg);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed"
+  >
+    <main
+      class="max-w-container-max-width mx-auto px-gutter py-section-padding-desktop mt-10"
+    >
+      <section class="text-center py-12 md:py-16">
+        <p
+          class="text-label-caps font-label-caps text-rose-gold tracking-[4px] uppercase mb-3"
+        >
+          Our Collection
+        </p>
+
+        <h1
+          class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-tight"
+        >
+          Product Details
+        </h1>
+
+        <div class="w-24 h-[2px] bg-rose-gold mx-auto mt-4"></div>
+      </section>
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center"
+      >
+        <!-- Left Column: Gallery with 3D Flip -->
+        <div class="lg:col-span-7">
+          <div class="flip-card aspect-[4/3] w-full">
+            <div class="flip-card-inner">
+              <!-- Front Face -->
+              <div class="flip-card-front premium-shadow bg-ivory-base">
+                <img
+                  alt="{{ product.product_name }}"
+                  class="w-full h-full object-cover"
+                  src="{{ product.product_image.url }}"
+                />
+              </div>
+              <!-- Back Face -->
+              <div
+                class="flip-card-back premium-shadow bg-surface-container-highest"
+              >
+                {% if product.product_image2 %}
+
+                <img
+                  alt="{{ product.product_name }}"
+                  class="w-full h-full object-cover"
+                  src="{{ product.product_image2.url }}"
+                />
+                {% else %}
+
+                <img
+                  src="{{ product.product_image.url }}"
+                  alt="{{ product.product_name }}"
+                  class="w-full h-full object-cover"
+                />
+
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Column: Product Info -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-rose-gold font-label-caps"
+                >{{ product.seller.shop_name }}</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >verified</span
+              >
+            </div>
+            <h1
+              class="font-display-lg text-display-lg text-on-surface leading-tight mb-4"
+            >
+              {{ product.product_name}}
+            </h1>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex text-primary">
+                <span
+                  class="material-symbols-outlined text-base"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-base"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-base"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-base"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star</span
+                >
+                <span
+                  class="material-symbols-outlined text-base"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >star_half</span
+                >
+              </div>
+              <span class="text-on-surface-variant font-body-md"
+                >4.9/5 from 124 reviews</span
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="text-headline-md text-primary font-headline-md">
+                ₹{{ product.product_price }}
+              </div>
+
+              <a
+                href="{% url 'addtowishlist' product.id %}"
+                class="hover:scale-110 transition"
+              >
+                {% if product.id in wishlist_products %}
+                <span
+                  class="material-symbols-outlined text-red-500 text-4xl"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                >
+                  favorite
+                </span>
+                {% else %}
+                <span class="material-symbols-outlined text-gray-300 text-4xl">
+                  favorite
+                </span>
+                {% endif %}
+              </a>
+            </div>
+          </div>
+          <p class="text-on-surface-variant font-body-lg leading-relaxed">
+            {{ product.product_description }}
+          </p>
+          <div class="space-y-6 pt-4">
+            <!-- CTA Actions -->
+            <div class="flex gap-4">
+              <div
+                class="flex items-center border border-outline-variant rounded-full px-4 bg-surface-container-lowest"
+              >
+                <button
+                  id="minusBtn"
+                  type="button"
+                  class="p-2 hover:text-primary transition-colors text-xl"
+                >
+                  -
+                </button>
+
+                <span id="quantity" class="px-4 font-bold text-lg">1</span>
+
+                <button
+                  id="plusBtn"
+                  type="button"
+                  class="p-2 hover:text-primary transition-colors text-xl"
+                >
+                  +
+                </button>
+              </div>
+              <form
+                action="{% url 'addtocart' product.id %}"
+                method="POST"
+                class="flex-1"
+              >
+                {% csrf_token %}
+
+                <input
+                  type="hidden"
+                  id="quantityInput"
+                  name="quantity"
+                  value="1"
+                />
+
+                <button
+                  type="submit"
+                  class="w-full bg-deep-magenta text-on-primary py-4 rounded-full font-button text-button hover:opacity-90 shadow-lg transition-all active:scale-95"
+                >
+                  ADD TO CART
+                </button>
+              </form>
+            </div>
+            <form
+              action="{% url 'buy_now' product.id %}"
+              method="POST"
+              class="w-full"
+            >
+              {% csrf_token %}
+
+              <input
+                type="hidden"
+                id="buyNowQuantity"
+                name="quantity"
+                value="1"
+              />
+
+              <button
+                type="submit"
+                class="w-full border border-rose-gold text-rose-gold py-4 rounded-full font-button text-button hover:bg-ivory-base transition-all"
+              >
+                BUY NOW
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        let quantity = 1;
+
+        const quantitySpan = document.getElementById("quantity");
+        const quantityInput = document.getElementById("quantityInput");
+        const buyNowQuantity = document.getElementById("buyNowQuantity");
+
+        const plusBtn = document.getElementById("plusBtn");
+        const minusBtn = document.getElementById("minusBtn");
+
+        plusBtn.addEventListener("click", function () {
+          quantity++;
+          quantitySpan.textContent = quantity;
+          quantityInput.value = quantity;
+
+          if (buyNowQuantity) {
+            buyNowQuantity.value = quantity;
+          }
+        });
+
+        minusBtn.addEventListener("click", function () {
+          if (quantity > 1) {
+            quantity--;
+            quantitySpan.textContent = quantity;
+            quantityInput.value = quantity;
+
+            if (buyNowQuantity) {
+              buyNowQuantity.value = quantity;
+            }
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+{% endblock %}

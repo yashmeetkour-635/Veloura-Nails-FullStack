@@ -1,0 +1,335 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<!-- ADD PRODUCT PAGE -->
+
+<main class="flex min-h-screen w-full relative pt-20">
+  <!-- Background Blob -->
+  <div
+    class="absolute top-[-20%] left-[-10%] w-[800px] h-[800px] bg-[#8e4b43]/5 rounded-full blur-[120px] animate-pulse"
+  ></div>
+
+  <!-- LEFT SIDE -->
+  <section
+    class="hidden lg:flex w-5/12 relative sticky top-20 h-[calc(100vh-80px)]"
+  >
+    <img
+      class="absolute inset-0 w-full h-full object-cover"
+      src="{% static 'images/Add_productimg.jpg' %}"
+      alt="Luxury Nails"
+    />
+
+    <!-- DARK OVERLAY -->
+    <div class="absolute inset-0 bg-black/45"></div>
+
+    <div
+      class="relative z-10 flex items-center justify-center p-20 w-full h-full text-center"
+    >
+      <div class="space-y-6 flex flex-col items-center">
+       <h1
+    class="text-7xl leading-[0.9] text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
+    style="font-family: 'Cormorant Garamond', serif;"
+>
+    Craft Your
+    <br />
+    <span class="italic">
+        Legacy
+    </span>
+</h1>
+<p
+    class="max-w-md text-2xl leading-relaxed text-white/90 italic drop-shadow-md text-center"
+    style="font-family: 'Cormorant Garamond', serif;"
+>
+    Transforming creative vision into curated masterpieces.
+</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT SIDE -->
+  <section
+    class="w-full lg:w-7/12 overflow-y-auto relative bg-[#fff8f6]/50 flex flex-col items-center py-16 px-8 lg:px-28"
+  >
+    <div class="w-full max-w-2xl">
+      <!-- Header -->
+      <header class="mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-1.5 h-1.5 rounded-full bg-[#8e4b43]"></div>
+
+          <span
+            class="text-[11px] tracking-[0.35em] uppercase font-bold text-[#8e4b43]"
+            style="font-family: &quot;Epilogue&quot;, sans-serif"
+          >
+            Collection Curator
+          </span>
+        </div>
+
+        <h2
+          class="text-6xl text-[#8e4b43] italic"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          New Masterpiece
+        </h2>
+
+        <p class="text-[#8e4b43]/60 text-sm mt-2 tracking-widest uppercase">
+          Document the essence of your creation.
+        </p>
+      </header>
+
+      <!-- FORM -->
+      <form class="space-y-8" id="masterpieceForm" method="post" action="{% url 'updateproduct' adds.id %}" enctype='multipart/form-data'>
+         {% csrf_token %}
+        <!-- Top Fields -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Name
+            </label>
+
+            <div
+              class="border-b border-[#8e4b43]/20 flex items-center gap-4 py-3"
+            >
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Cat eye nails"
+                name="product_name"
+                value="{{adds.product_name}}"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Brand Name
+            </label>
+
+            <div
+              class="border-b border-[#8e4b43]/20 flex items-center gap-4 py-3"
+            >
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Shills"
+                name="brand_name"
+                value="{{adds.brand_name}}"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- SELECTS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Category
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+             <select
+    class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold appearance-none cursor-pointer text-[#8e4b43] outline-none"
+    name="category"
+>
+    <option value="Press On Nails" {% if adds.category == "Press On Nails" %}selected{% endif %}>Press On Nails</option>
+
+    <option value="Nail Products" {% if adds.category == "Nail Products" %}selected{% endif %}>Nail Products</option>
+
+    <option value="Nail Care" {% if adds.category == "Nail Care" %}selected{% endif %}>Nail Care</option>
+
+    <option value="Nail Tools" {% if adds.category == "Nail Tools" %}selected{% endif %}>Nail Tools</option>
+
+    <option value="Accessories" {% if adds.category == "Accessories" %}selected{% endif %}>Accessories</option>
+
+    <option value="Custom Nails" {% if adds.category == "Custom Nails" %}selected{% endif %}>Custom Nails</option>
+
+    <option value="Luxury Collection" {% if adds.category == "Luxury Collection" %}selected{% endif %}>Luxury Collection</option>
+
+    <option value="Bridal Collection" {% if adds.category == "Bridal Collection" %}selected{% endif %}>Bridal Collection</option>
+</select>
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Category Type 
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+             <select
+    class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold appearance-none cursor-pointer text-[#8e4b43] outline-none"
+    name="category_type"
+>
+    <option value="Glossy" {% if adds.category_type == "Glossy" %}selected{% endif %}>Glossy</option>
+
+    <option value="Matte" {% if adds.category_type == "Matte" %}selected{% endif %}>Matte</option>
+
+    <option value="Chrome" {% if adds.category_type == "Chrome" %}selected{% endif %}>Chrome</option>
+
+    <option value="Cat Eye" {% if adds.category_type == "Cat Eye" %}selected{% endif %}>Cat Eye</option>
+
+    <option value="Glitter" {% if adds.category_type == "Glitter" %}selected{% endif %}>Glitter</option>
+
+    <option value="Shimmer" {% if adds.category_type == "Shimmer" %}selected{% endif %}>Shimmer</option>
+
+    <option value="Pearl Finish" {% if adds.category_type == "Pearl Finish" %}selected{% endif %}>Pearl Finish</option>
+
+    <option value="Metallic" {% if adds.category_type == "Metallic" %}selected{% endif %}>Metallic</option>
+
+    <option value="Velvet Finish" {% if adds.category_type == "Velvet Finish" %}selected{% endif %}>Velvet Finish</option>
+
+    <option value="French Finish" {% if adds.category_type == "French Finish" %}selected{% endif %}>French Finish</option>
+
+    <option value="Jelly Finish" {% if adds.category_type == "Jelly Finish" %}selected{% endif %}>Jelly Finish</option>
+
+    <option value="Ombre" {% if adds.category_type == "Ombre" %}selected{% endif %}>Ombre</option>
+
+    <option value="3D Art" {% if adds.category_type == "3D Art" %}selected{% endif %}>3D Art</option>
+
+    <option value="Minimalist" {% if adds.category_type == "Minimalist" %}selected{% endif %}>Minimalist</option>
+
+    <option value="Luxury Embellished" {% if adds.category_type == "Luxury Embellished" %}selected{% endif %}>Luxury Embellished</option>
+
+    <option value="Transparent" {% if adds.category_type == "Transparent" %}selected{% endif %}>Transparent</option>
+
+    <option value="Marble Effect" {% if adds.category_type == "Marble Effect" %}selected{% endif %}>Marble Effect</option>
+
+    <option value="Holographic" {% if adds.category_type == "Holographic" %}selected{% endif %}>Holographic</option>
+
+    <option value="Diamond Dust" {% if adds.category_type == "Diamond Dust" %}selected{% endif %}>Diamond Dust</option>
+
+    <option value="Soft Nude" {% if adds.category_type == "Soft Nude" %}selected{% endif %}>Soft Nude</option>
+</select>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div>
+          <label
+            class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+          >
+            Product Description
+          </label>
+
+          <div class="border border-[#8e4b43]/20 rounded-2xl p-5">
+            <textarea
+              rows="5"
+              class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold resize-none text-[#8e4b43] outline-none"
+              placeholder="Describe the soul and inspiration of this piece..." name="product_description"  
+            >{{adds.product_description}}</textarea>
+          </div>
+        </div>
+
+        <!-- BOTTOM INPUTS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-8">
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Quantity
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <input
+                type="number"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Qty" name="product_quantity" value="{{adds.product_quantity}}"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Colour
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Hex / Name"
+                name="product_color"
+                value="{{adds.product_color}}"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Price
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="0.00"
+                name="product_price"
+                value="{{adds.product_price}}"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE -->
+        <div>
+          <label
+            class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+          >
+            Product Image
+          </label>
+
+          <div
+            class="relative w-full h-52 rounded-[30px] border border-dashed border-[#8e4b43]/20 flex flex-col items-center justify-center hover:bg-[#8e4b43]/5 transition-all duration-500 cursor-pointer overflow-hidden"
+          >
+          {% if adds.product.image %}
+        <img src="{{ adds.product_image.url }}">
+          {% endif %}
+
+            <input
+              type="file"
+              class="absolute inset-0 opacity-0 cursor-pointer"
+              name="product_image"
+
+            />
+
+            <span class="text-sm font-bold text-[#8e4b43]">
+              Upload Product Image
+            </span>
+          </div>
+        </div>
+
+        <!-- BUTTON -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            class="w-full py-5 rounded-full text-white text-xs font-bold tracking-[0.45em] uppercase shadow-xl bg-[#8e4b43] hover:bg-[#b5635a] transition-all duration-300"
+          >
+            Publish to Collection
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById("masterpieceForm");
+
+  form.addEventListener("submit", () => {
+    alert("Product Added Successfully!");
+  });
+</script>
+
+{% endblock %}

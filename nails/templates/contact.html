@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Veloura Nails</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Princess+Sofia&family=Style+Script&family=Pompiere&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+  <link rel="shortcut icon" href="{% static 'images/veloura nails.png' %}" type="image/x-icon">
+
+</head>
+<body>
+
+<!-- NAV -->
+<!-- MOBILE MENU -->
+
+{% include "header.html" %}
+
+<!-- HERO -->
+<section class="contact-hero">
+  <!-- Petals -->
+  <div class="petal" style="width:200px;height:200px;top:-60px;left:-60px;transform:rotate(30deg);"></div>
+  <div class="petal" style="width:140px;height:140px;bottom:20px;right:80px;transform:rotate(-20deg);"></div>
+  <div class="petal" style="width:100px;height:100px;top:40%;left:5%;transform:rotate(60deg);"></div>
+
+  <div class="relative z-10">
+    <span class="text-[11px] tracking-widest bg-white/70 px-4 py-1.5 rounded-full text-gray-500 uppercase border border-pink-200">Get in Touch</span>
+    <h1 class="style-script-regular text-[clamp(50px,9vw,110px)] text-gray-800 mt-6 leading-none">
+      Say Hello 
+    </h1>
+    <p class="pompiere-regular text-xl sm:text-2xl text-gray-500 mt-4 max-w-xl mx-auto">
+      We'd love to hear from you. Whether it's a question, a custom order, or just a compliment — we're all ears.
+    </p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+    <!-- LEFT: FORM -->
+    <div class="contact-form-wrap reveal">
+      <h2 class="style-script-regular text-4xl text-gray-800 mb-2">Drop us a Note</h2>
+      <p class="pompiere-regular text-gray-400 mb-8 text-lg">We reply within 24 hours, always with love </p>
+
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+          <div>
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" class="form-field" placeholder="Aria" required>
+          </div>
+          <div>
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" class="form-field" placeholder="Mehta">
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="form-field" placeholder="hello@example.com" required>
+        </div>
+
+        <div class="mb-5">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" class="form-field" placeholder="+91 98765 43210">
+        </div>
+
+        <div class="mb-5">
+          <label for="subject">What's this about?</label>
+          <div class="relative">
+            <select id="subject" class="form-field pr-10">
+              <option value="">Choose a topic…</option>
+              <option>Order Enquiry</option>
+              <option>Custom Nail Set</option>
+              <option>Bulk / Wholesale</option>
+              <option>Media / Collaboration</option>
+              <option>Feedback / Compliment</option>
+              <option>Other</option>
+            </select>
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#B76E79] pointer-events-none text-xs">▼</div>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <label for="message">Your Message</label>
+          <textarea id="message" class="form-field" placeholder="Tell us everything…" required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message →</button>
+      </form>
+    </div>
+
+    <!-- RIGHT: INFO + MAP -->
+    <div class="flex flex-col gap-6 reveal" style="transition-delay:0.15s">
+
+      <!-- Info Cards -->
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-shop"></i></div>
+        <div>
+          <h3 class="pompiere-regular text-xl text-gray-800 mb-1">Our Studio</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">42 Blossom Lane, Satellite,<br>Ahmedabad, Gujarat 380015</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-phone-volume"></i></div>
+        <div>
+          <h3 class="pompiere-regular text-xl text-gray-800 mb-1">Call Us</h3>
+          <p class="text-sm text-gray-500">+91 98765 43210</p>
+          <p class="text-xs text-gray-400 mt-0.5">Mon – Sat · 10am to 7pm IST</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+        <div>
+          <h3 class="pompiere-regular text-xl text-gray-800 mb-1">Email Us</h3>
+          <p class="text-sm text-gray-500">hello@velouranails.com</p>
+          <p class="text-xs text-gray-400 mt-0.5">We reply within 24 hours</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fa-solid fa-message"></i></div>
+        <div>
+          <h3 class="pompiere-regular text-xl text-gray-800 mb-1">DM Us</h3>
+          <div class="flex gap-3 mt-2">
+            <a href="#" class="flex items-center gap-1.5 text-sm text-[#B76E79] hover:underline"><i class="fa-brands fa-instagram"></i> @VelouraGlow</a>
+            <a href="#" class="flex items-center gap-1.5 text-sm text-[#B76E79] hover:underline"><i class="fa-brands fa-pinterest"></i> Veloura Nails</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="rounded-[24px] overflow-hidden border border-pink-200 shadow-sm" style="height:200px;background:linear-gradient(135deg,#fff1f5,#ffe4ec);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+        <div style="font-size:40px;"><i class="fa-solid fa-map-location-dot"></i></div>
+        <p class="pompiere-regular text-gray-400 text-sm">Ahmedabad, Gujarat</p>
+        <a href="https://maps.google.com" target="_blank" class="text-xs text-[#B76E79] underline">Open in Google Maps →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section class="py-20 px-4 sm:px-6 bg-gradient-to-b from-white to-[#fff1f5]">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-[11px] tracking-widest bg-pink-50 px-4 py-1.5 rounded-full text-gray-500 uppercase border border-pink-200">FAQ</span>
+      <h2 class="style-script-regular text-5xl text-gray-800 mt-5">Quick Answers</h2>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How long do press-on nails last?
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">With our bond tabs, press-ons last 1–2 weeks. With nail glue, you can expect 2–4 weeks of stunning wear. Proper prep (clean, oil-free nails) is the secret to longevity.</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.05s">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do you offer custom designs?
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes! We love custom orders — bridal sets, birthday themes, corporate gifting, and more. Use the contact form above with "Custom Nail Set" selected, and our design team will reach out within 48 hours.</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.1s">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do you ship internationally?
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We currently ship to 12+ countries including the UK, UAE, USA, Singapore, and all of South Asia. International orders typically arrive in 7–14 business days.</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.15s">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Are your materials skin-safe?
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely. All Veloura products are dermatologist-tested, vegan, and free from toxic chemicals (10-free formula). We also use eco-friendly packaging to reduce our footprint.</div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal" style="transition-delay:0.2s">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What is your return policy?
+          <span class="arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">If your order arrives damaged or incorrect, we'll replace it at no cost. Unused, sealed sets can be returned within 7 days of delivery. Contact us and we'll make it right.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="py-20 px-6 bg-[#B76E79] text-center relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 20% 50%, white, transparent 55%), radial-gradient(circle at 80% 50%, white, transparent 55%);"></div>
+  <div class="relative z-10 max-w-xl mx-auto">
+    <h2 class="style-script-regular text-5xl text-white mb-3">Stay in the Loop</h2>
+    <p class="pompiere-regular text-xl text-white/80 mb-8">New drops, exclusive deals, and nail inspo — delivered to your inbox.</p>
+    <div class="flex gap-3 max-w-md mx-auto">
+      <input type="email" placeholder="Your email address"
+        class="flex-1 min-w-0 bg-white/20 border border-white/30 rounded-full px-5 py-3 text-white placeholder-white/60 outline-none focus:bg-white/30 pompiere-regular text-lg transition">
+      <button class="bg-white text-[#B76E79] pompiere-regular text-lg px-6 py-3 rounded-full shadow hover:scale-105 transition-transform whitespace-nowrap">
+        Subscribe
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+  {% include 'footer.html' %}
+
+<!-- SUCCESS TOAST -->
+<div class="success-toast" id="toast">✦ Message sent! We'll reply soon 💕</div>
+
+<script>
+  // Mobile menu
+  document.getElementById('menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('translate-x-full'));
+  document.getElementById('close-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.add('translate-x-full'));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    e.target.reset();
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // FAQ
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const arrow  = btn.querySelector('.arrow');
+    const isOpen = answer.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question .arrow').forEach(a => { a.style.transform = ''; });
+    if (!isOpen) {
+      answer.classList.add('open');
+      arrow.style.transform = 'rotate(180deg)';
+    }
+  }
+
+  // Scroll reveal
+  const ro = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+</script>
+</body>
+</html>

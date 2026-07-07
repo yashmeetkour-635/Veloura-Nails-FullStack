@@ -1,0 +1,122 @@
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+    .princess-sofia-regular { font-family: "Princess Sofia", cursive; font-weight: 400; }
+    .style-script-regular   { font-family: "Style Script", cursive; font-weight: 400; }
+    .pompiere-regular        { font-family: "Pompiere", sans-serif; font-weight: 400; }
+
+    body { background: #FDF3F8; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(253,243,248,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(245,184,205,0.3); }
+
+    /* HERO */
+    .contact-hero {
+      min-height: 50vh;
+      background: linear-gradient(135deg, #fff1f5 0%, #ffe4ec 50%, #f8cdda 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 130px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    .contact-hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 50% at 50% 70%, rgba(183,110,121,0.12), transparent);
+    }
+
+    /* PETAL DECORATIONS */
+    .petal {
+      position: absolute; border-radius: 50% 50% 50% 0;
+      background: rgba(183,110,121,0.08); pointer-events: none;
+    }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: white; border-radius: 32px;
+      border: 1px solid rgba(245,184,205,0.4);
+      box-shadow: 0 20px 60px rgba(183,110,121,0.1);
+      padding: 48px 40px;
+    }
+    @media(max-width:640px) { .contact-form-wrap { padding: 32px 20px; border-radius: 24px; } }
+
+    .form-field {
+      width: 100%; padding: 14px 18px;
+      background: #fdf8fb; border: 1px solid rgba(245,184,205,0.5);
+      border-radius: 14px; font-family: "Pompiere", sans-serif; font-size: 16px;
+      color: #374151; outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .form-field:focus {
+      border-color: #B76E79;
+      box-shadow: 0 0 0 3px rgba(183,110,121,0.15);
+    }
+    .form-field::placeholder { color: #d1b0ba; }
+
+    textarea.form-field { resize: none; min-height: 140px; }
+
+    select.form-field { appearance: none; cursor: pointer; }
+
+    .submit-btn {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #B76E79, #AA3D7B);
+      color: white; border: none; border-radius: 14px;
+      font-family: "Pompiere", sans-serif; font-size: 20px;
+      cursor: pointer; letter-spacing: 0.04em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 24px rgba(183,110,121,0.35);
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(183,110,121,0.45); }
+    .submit-btn:active { transform: translateY(0); }
+
+    /* INFO CARDS */
+    .info-card {
+      background: white; border-radius: 24px;
+      padding: 28px 24px; border: 1px solid rgba(245,184,205,0.35);
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .info-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(183,110,121,0.14); }
+    .info-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #ffe4ec, #fce7f3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 20px;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: white; border-radius: 18px;
+      border: 1px solid rgba(245,184,205,0.3);
+      overflow: hidden; transition: box-shadow 0.3s;
+    }
+    .faq-item:hover { box-shadow: 0 8px 30px rgba(183,110,121,0.1); }
+    .faq-question {
+      width: 100%; text-align: left; padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: none; border: none; cursor: pointer;
+      font-family: "Pompiere", sans-serif; font-size: 18px; color: #374151;
+    }
+    .faq-question .arrow { transition: transform 0.3s ease; font-size: 14px; color: #B76E79; }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+      font-size: 15px; color: #6b7280; line-height: 1.7;
+    }
+    .faq-answer.open { max-height: 200px; }
+    .faq-answer-inner { padding: 0 24px 20px; }
+
+    /* SUCCESS */
+    .success-toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 999;
+      background: #B76E79; color: white;
+      padding: 16px 24px; border-radius: 16px;
+      font-family: "Pompiere", sans-serif; font-size: 18px;
+      box-shadow: 0 8px 32px rgba(183,110,121,0.4);
+      transform: translateY(100px); opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .success-toast.show { transform: translateY(0); opacity: 1; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* LABEL */
+    label { font-family: "Pompiere", sans-serif; font-size: 14px; color: #9d7a85; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  

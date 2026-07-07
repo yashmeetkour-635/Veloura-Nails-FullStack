@@ -1,0 +1,267 @@
+{% load static %}
+
+<nav
+  class="h-20 w-full bg-[#FDF3F8]/80 backdrop-blur-sm fixed top-0 left-0 z-50"
+>
+  <div class="h-20 flex items-center justify-between px-6 max-w-7xl mx-auto">
+    <!-- Logo -->
+    <a href="{% url 'index' %}">
+      <img
+        src="{% static 'images/veloura nails.png' %}"
+        class="h-14 w-14 rounded-full"
+        alt="logo"
+      />
+    </a>
+
+    <!-- Brand -->
+    <p
+      class="pompiere-regular text-[#B76E79] font-bold text-2xl [text-shadow:0_4px_10px_rgba(183,110,121,0.3)]"
+    >
+      Veloura Nails
+    </p>
+
+    <!-- Desktop Menu -->
+    <div class="hidden sm:flex items-center space-x-4">
+      <a
+        href="{% url 'index' %}"
+        class="pompiere-regular text-xl hover:text-[#AA3D7B] {% if request.resolver_match.url_name == 'index' %} text-[#B76E79] border-b-2 border-[#B76E79] {% endif %}"
+      >
+        Home
+      </a>
+
+      <a
+        href="{% url 'about' %}"
+        class="pompiere-regular text-xl hover:text-[#AA3D7B] {% if request.resolver_match.url_name == 'about' %} text-[#B76E79] border-b-2 border-[#B76E79] {% endif %}"
+      >
+        About
+      </a>
+      <a
+        href="{% url 'product' %}"
+        class="pompiere-regular text-xl hover:text-[#AA3D7B] {% if request.resolver_match.url_name == 'product' %} text-[#B76E79] border-b-2 border-[#B76E79] {% endif %}"
+      >
+        Products
+      </a>
+
+      <a
+        href="{% url 'contact' %}"
+        class="pompiere-regular text-xl hover:text-[#AA3D7B] {% if request.resolver_match.url_name == 'contact' %} text-[#B76E79] border-b-2 border-[#B76E79] {% endif %}"
+      >
+        Contact
+      </a>
+
+      <div class="flex items-center gap-5">
+        <!-- Wishlist -->
+        <a href="{% url 'wishlist' %}" class="group">
+          <i
+            class="fa-regular fa-heart text-[24px] text-[#8c2362] group-hover:text-[#aa3d7b] group-hover:scale-110 transition-all duration-300"
+          ></i>
+        </a>
+
+        {% if not is_seller %}
+        <!-- Cart -->
+        <a href="{% url 'cart' %}" class="group">
+          <i
+            class="fa-solid fa-cart-shopping text-[24px] text-[#8c2362] group-hover:text-[#aa3d7b] group-hover:scale-110 transition-all duration-300"
+          ></i>
+        </a>
+        {% endif %}
+      </div>
+
+      {% if not hide_auth_buttons %} {% if user.is_authenticated %}
+
+      <div class="relative">
+        <!-- Profile Button -->
+
+        <button
+          id="profile-btn"
+          class="w-11 h-11 rounded-full bg-[#B76E79] hover:bg-[#AA3D7B] transition flex items-center justify-center shadow-md"
+        >
+          <i class="fa-solid fa-user text-white text-lg"></i>
+        </button>
+
+        <!-- Dropdown -->
+
+        <div id="profile-dropdown"
+     class="hidden absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-xl border border-pink-100 overflow-hidden">
+
+    <!-- Profile Header -->
+    <div class="bg-[#FDF3F8] p-5">
+
+        {% if is_seller %}
+
+            <h3 class="font-semibold text-[#B76E79] text-lg">
+                {{ seller.full_name }}
+            </h3>
+
+            <p class="text-sm text-gray-600">
+                Seller
+            </p>
+
+            <p class="text-sm text-[#8c2362] font-medium">
+                {{ seller.shop_name }}
+            </p>
+
+        {% else %}
+
+            <h3 class="font-semibold text-[#B76E79] text-lg">
+                {{ user.first_name }}
+            </h3>
+
+            <p class="text-sm text-gray-600">
+                Customer
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="py-2">
+
+        {% if is_seller %}
+
+        <a href="{% url 'addproducts' %}"
+           class="flex items-center gap-3 px-5 py-3 hover:bg-pink-50 transition">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Product
+
+        </a>
+
+        <a href="{% url 'viewproduct' %}"
+           class="flex items-center gap-3 px-5 py-3 hover:bg-pink-50 transition">
+
+            <i class="fa-solid fa-box"></i>
+
+            My Products
+
+        </a>
+
+
+        {% else %}
+
+        <a href="{% url  "cart" %}"
+           class="flex items-center gap-3 px-5 py-3 hover:bg-pink-50 transition">
+
+            <i class="fa-solid fa-box"></i>
+
+            Add To Cart
+
+        </a>
+
+        <a href="{% url 'wishlist' %}"
+           class="flex items-center gap-3 px-5 py-3 hover:bg-pink-50 transition">
+
+            <i class="fa-regular fa-heart"></i>
+
+            Wishlist
+
+        </a>
+
+        {% endif %}
+
+        <hr>
+
+        <a href="{% url 'logout' %}"
+           class="flex items-center gap-3 px-5 py-3 text-red-500 hover:bg-red-50 transition">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+      {% else %}
+
+      <a
+        href="{% url 'auth_page' %}"
+        class="bg-[#B76E79] text-white px-4 py-2 rounded-full pompiere-regular text-base hover:bg-[#AA3D7B] transition-all duration-300 shadow-md whitespace-nowrap"
+      >
+        Login
+      </a>
+
+      {% endif %} {% endif %}
+    </div>
+
+    <!-- Mobile Button -->
+    <button id="menu-btn" class="sm:hidden text-3xl text-[#AA3D7B]">☰</button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 bg-[#FDF3F8] flex flex-col items-center justify-center space-y-8 text-2xl transform translate-x-full transition duration-500 z-[999]"
+>
+  <button id="close-btn" class="absolute top-6 right-6 text-3xl text-[#AA3D7B]">
+    ✕
+  </button>
+
+  <a href="{% url 'index' %}" class="pompiere-regular">Home</a>
+  <a href="{% url 'about' %}" class="pompiere-regular">About</a>
+  <a href="{% url 'contact' %}" class="pompiere-regular">Contact</a>
+  <a href="{% url 'product' %}" class="pompiere-regular">Products</a>
+  <!-- Wishlist & Cart -->
+  <div class="flex items-center gap-5">
+    <!-- Wishlist -->
+    <a href="{% url 'wishlist' %}" class="group">
+      <i
+        class="fa-regular fa-heart text-[24px] text-[#8c2362] group-hover:text-[#aa3d7b] group-hover:scale-110 transition-all duration-300"
+      ></i>
+    </a>
+
+    <!-- Cart -->
+    {% if not is_seller %}
+    <a href="{% url 'cart' %}" class="group">
+      <i
+        class="fa-solid fa-cart-shopping text-[24px] text-[#8c2362] group-hover:text-[#aa3d7b] group-hover:scale-110 transition-all duration-300"
+      ></i>
+    </a>
+    {% endif %}
+  </div>
+  {% if not hide_auth_buttons %} {% if user.is_authenticated %}
+
+  <a
+    href="{% url 'logout' %}"
+    class="pompiere-regular bg-[#B76E79] text-white px-6 py-2 rounded-full"
+  >
+    Logout
+  </a>
+
+  {% else %}
+
+  <a
+    href="{% url 'auth_page' %}"
+    class="pompiere-regular bg-[#B76E79] text-white px-6 py-2 rounded-full"
+  >
+    Login
+  </a>
+
+  {% endif %} {% endif %}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const profileBtn = document.getElementById("profile-btn");
+    const profileDropdown = document.getElementById("profile-dropdown");
+
+    if (profileBtn && profileDropdown) {
+      profileBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        profileDropdown.classList.toggle("hidden");
+      });
+
+      document.addEventListener("click", function () {
+        profileDropdown.classList.add("hidden");
+      });
+
+      profileDropdown.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+    }
+  });
+</script>

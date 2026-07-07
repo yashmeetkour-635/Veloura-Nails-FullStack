@@ -1,0 +1,571 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<!doctype html>
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Veloura Nails - Secure Checkout</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#aa3d7b",
+              "on-error": "#ffffff",
+              "secondary-container": "#feaab6",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed": "#ecdfe7",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#cfc3cb",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#ffafd4",
+              "on-primary-container": "#ffdce9",
+              "surface-bright": "#fff7fb",
+              "on-background": "#1e1b1e",
+              "surface-container": "#f4ecf0",
+              background: "#fff7fb",
+              "on-tertiary-fixed-variant": "#4c444b",
+              "on-secondary-container": "#7a3c46",
+              "on-primary-fixed-variant": "#821a5a",
+              "on-tertiary-container": "#efe2ea",
+              "on-surface-variant": "#544249",
+              "on-secondary-fixed-variant": "#70343e",
+              "on-secondary-fixed": "#3a0915",
+              error: "#ba1a1a",
+              primary: "#8c2362",
+              "inverse-on-surface": "#f7eff3",
+              outline: "#87717a",
+              "surface-container-low": "#f9f1f5",
+              "on-error-container": "#93000a",
+              "on-surface": "#1e1b1e",
+              "on-tertiary-fixed": "#201a1f",
+              "surface-container-highest": "#e8e0e4",
+              "surface-container-high": "#eee6ea",
+              secondary: "#8c4b55",
+              "primary-fixed": "#ffd8e8",
+              "on-tertiary": "#ffffff",
+              tertiary: "#544c53",
+              "inverse-surface": "#332f32",
+              "primary-fixed-dim": "#ffafd4",
+              "on-primary-fixed": "#3d0027",
+              "surface-tint": "#a03573",
+              "surface-variant": "#e8e0e4",
+              "outline-variant": "#d9c0c9",
+              "secondary-fixed": "#ffd9dd",
+              "secondary-fixed-dim": "#ffb2bc",
+              "surface-dim": "#dfd8dc",
+              surface: "#fff7fb",
+              "tertiary-container": "#6d646b",
+              "on-secondary": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "container-max": "1280px",
+              unit: "8px",
+              "stack-md": "24px",
+              "stack-sm": "12px",
+              "margin-mobile": "20px",
+              gutter: "24px",
+              "margin-desktop": "64px",
+              "stack-lg": "48px",
+            },
+            fontFamily: {
+              "headline-xl-mobile": ["Playfair Display"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-xl": ["Playfair Display"],
+              "headline-lg": ["Playfair Display"],
+              "label-sm": ["Plus Jakarta Sans"],
+              "headline-md": ["Playfair Display"],
+              "body-md": ["Plus Jakarta Sans"],
+              "label-md": ["Plus Jakarta Sans"],
+            },
+            fontSize: {
+              "headline-xl-mobile": [
+                "32px",
+                { lineHeight: "1.2", fontWeight: "700" },
+              ],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "headline-xl": [
+                "48px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+              "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+              "headline-md": ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "label-md": [
+                "14px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      .luxury-shadow {
+        box-shadow: 0 10px 30px rgba(170, 61, 123, 0.08);
+      }
+      .active-payment {
+        border-color: #8c2362;
+        background: rgba(170, 61, 123, 0.04);
+        box-shadow: 0 0 0 2px rgba(140, 35, 98, 0.1);
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .animate-float {
+        animation: float 4s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md text-body-md overflow-x-hidden"
+  >
+    <!-- Top Navigation -->
+
+    <main
+      class="flex-grow pt-32 pb-stack-lg px-margin-mobile md:px-margin-desktop"
+    >
+      <div class="max-w-container-max mx-auto">
+        <!-- Header Section -->
+        <header class="text-center mb-stack-lg">
+          <h1
+            class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl mb-stack-sm text-primary"
+          >
+            Choose Payment Method
+          </h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Complete your order securely and safely.
+          </p>
+          <div
+            class="w-24 h-1 bg-gradient-to-r from-transparent via-primary/40 to-transparent mx-auto mt-stack-md rounded-full"
+          ></div>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <!-- Left Column: Payment Options (Reordered for tablet/mobile) -->
+          <div class="order-2 lg:order-1 lg:col-span-7 space-y-gutter">
+            <!-- Secure Encryption Banner -->
+            <div
+              class="glass-card luxury-shadow rounded-xl p-stack-sm border-primary/10 flex items-center gap-stack-sm"
+            >
+              <span
+                class="material-symbols-outlined text-primary"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >lock</span
+              >
+              <p class="font-label-sm text-label-sm text-on-surface-variant">
+                Your payment information is protected using industry-standard
+                encryption. We do not store your credit card details.
+              </p>
+            </div>
+            <!-- Payment Option: COD -->
+            <label
+              class="group relative block glass-card luxury-shadow rounded-xl p-stack-md border-2 border-transparent transition-all duration-300 hover:scale-[1.01] cursor-pointer active-payment"
+            >
+              <input
+                checked
+                class="sr-only"
+                name="payment"
+                id="cod"
+                type="radio"
+                onchange="updatePaymentSelection(this)"
+              />
+              <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-stack-md"
+              >
+                <div class="flex items-start gap-stack-md">
+                  <div
+                    class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary"
+                  >
+                    <span class="material-symbols-outlined text-[28px]"
+                      >local_shipping</span
+                    >
+                  </div>
+                  <div>
+                    <h3
+                      class="font-headline-md text-headline-md text-on-surface"
+                    >
+                      Cash On Delivery
+                    </h3>
+                    <ul class="mt-2 space-y-1">
+                      <li
+                        class="flex items-center gap-2 text-on-surface-variant font-label-sm"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >check_circle</span
+                        >
+                        No online payment required
+                      </li>
+                      <li
+                        class="flex items-center gap-2 text-on-surface-variant font-label-sm"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >check_circle</span
+                        >
+                        Available across India
+                      </li>
+                      <li
+                        class="flex items-center gap-2 text-on-surface-variant font-label-sm"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >check_circle</span
+                        >
+                        Safe and convenient
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-center w-6 h-6 rounded-full border-2 group-hover:border-primary transition-colors radio-visual border-primary"
+                >
+                  <div
+                    class="w-3 h-3 rounded-full bg-primary transition-opacity"
+                  ></div>
+                </div>
+              </div>
+            </label>
+            <!-- Payment Option: Stripe -->
+            <label
+              class="group relative block glass-card luxury-shadow rounded-xl p-stack-md border-2 border-transparent transition-all duration-300 hover:scale-[1.01] cursor-pointer"
+            >
+              <input
+                class="sr-only"
+                name="payment"
+                id="razorpay"
+                type="radio"
+                onchange="updatePaymentSelection(this)"
+              />
+              <div
+                class="flex flex-col md:flex-row md:items-center justify-between gap-stack-md"
+              >
+                <div class="flex items-start gap-stack-md">
+                  <div
+                    class="w-12 h-12 rounded-full bg-primary-fixed/30 flex items-center justify-center text-primary"
+                  >
+                    <span class="material-symbols-outlined text-[28px]"
+                      >credit_card</span
+                    >
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-stack-sm">
+                      <h3
+                        class="font-headline-md text-headline-md text-on-surface"
+                      >
+                        Pay Online (Razorpay)
+                      </h3>
+                      <span
+                        class="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest"
+                        >Secure</span
+                      >
+                    </div>
+                    <ul class="mt-2 space-y-1">
+                      <li
+                        class="flex items-center gap-2 text-on-surface-variant font-label-sm"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >check_circle</span
+                        >
+                        Instant confirmation
+                      </li>
+                      <li
+                        class="flex items-center gap-2 text-on-surface-variant font-label-sm"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >check_circle</span
+                        >
+                        Encrypted transactions
+                      </li>
+                      <li
+                        class="flex items-center gap-2 text-on-surface-variant font-label-sm"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >check_circle</span
+                        >
+                        Secure checkout
+                      </li>
+                    </ul>
+                    <div
+                      class="mt-stack-sm flex gap-2 opacity-60 grayscale hover:grayscale-0 transition-all duration-300"
+                    >
+                      <div
+                        class="w-10 h-6 bg-surface-container rounded border border-outline-variant flex items-center justify-center font-bold text-[8px]"
+                      >
+                        VISA
+                      </div>
+                      <div
+                        class="w-10 h-6 bg-surface-container rounded border border-outline-variant flex items-center justify-center font-bold text-[8px]"
+                      >
+                        MC
+                      </div>
+                      <div
+                        class="w-10 h-6 bg-surface-container rounded border border-outline-variant flex items-center justify-center font-bold text-[8px]"
+                      >
+                        AMEX
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-center w-6 h-6 rounded-full border-2 border-outline group-hover:border-primary transition-colors radio-visual"
+                >
+                  <div
+                    class="w-3 h-3 rounded-full bg-primary opacity-0 transition-opacity"
+                  ></div>
+                </div>
+              </div>
+            </label>
+            <!-- Trust Badges -->
+            <div
+              class="grid grid-cols-2 md:grid-cols-4 gap-stack-sm pt-stack-md"
+            >
+              <div class="flex flex-col items-center text-center p-stack-sm">
+                <span
+                  class="material-symbols-outlined text-primary-container mb-2"
+                  >verified_user</span
+                >
+                <span class="font-label-sm text-label-sm">Secure Checkout</span>
+              </div>
+              <div class="flex flex-col items-center text-center p-stack-sm">
+                <span
+                  class="material-symbols-outlined text-primary-container mb-2"
+                  >shield</span
+                >
+                <span class="font-label-sm text-label-sm">SSL Protected</span>
+              </div>
+              <div class="flex flex-col items-center text-center p-stack-sm">
+                <span
+                  class="material-symbols-outlined text-primary-container mb-2"
+                  >workspace_premium</span
+                >
+                <span class="font-label-sm text-label-sm">Verified Seller</span>
+              </div>
+              <div class="flex flex-col items-center text-center p-stack-sm">
+                <span
+                  class="material-symbols-outlined text-primary-container mb-2"
+                  >bolt</span
+                >
+                <span class="font-label-sm text-label-sm">Fast Shipping</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right Column: Order Summary (Sticky on Desktop) -->
+          <aside class="order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-32">
+            <div
+              class="glass-card luxury-shadow rounded-xl p-stack-md overflow-hidden"
+            >
+              <h2
+                class="font-headline-md text-headline-md text-primary mb-stack-md pb-4 border-b border-outline-variant/20"
+              >
+                Order Summary
+              </h2>
+              <div class="flex gap-stack-md mb-stack-md">
+                <div class="flex-grow py-1">
+                  <div class="space-y-4 max-h-80 overflow-y-auto">
+                    {% for item in cart_items %}
+
+                    <div class="flex gap-4 border-b pb-4">
+                      <div class="w-20 h-20 flex-shrink-0">
+                        <img
+                          src="{{ item.product.product_image.url }}"
+                          class="w-full h-full object-cover rounded-lg"
+                        />
+                      </div>
+
+                      <div class="flex-1">
+                        <div class="flex justify-between">
+                          <h3 class="font-semibold">
+                            {{ item.product.product_name }}
+                          </h3>
+
+                          <span class="text-primary font-semibold">
+                            ₹{{ item.product.product_price }}
+                          </span>
+                        </div>
+
+                        <p class="text-sm text-gray-500">
+                          Qty: {{ item.quantity }}
+                        </p>
+                      </div>
+                    </div>
+
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="space-y-3 py-stack-md border-t border-outline-variant/20"
+            >
+              <div class="flex justify-between text-on-surface-variant">
+                <span class="">Subtotal</span>
+                <span class="">₹{{ total }}</span>
+              </div>
+              <div class="flex justify-between text-on-surface-variant">
+                <span class="">Shipping</span>
+                <span class="text-secondary font-medium">Free</span>
+              </div>
+
+              <div
+                class="flex justify-between items-center pt-stack-md border-t border-primary/20"
+              >
+                <span class="font-headline-md text-headline-md text-on-surface"
+                  >Total</span
+                >
+                <div class="text-right">
+                  <span class="font-headline-lg text-headline-lg text-primary"
+                    >₹{{ total }}</span
+                  >
+                  <p
+                    class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1"
+                  >
+                    Inclusive of all taxes
+                  </p>
+                </div>
+              </div>
+              <button
+                id="paymentBtn"
+                type="button"
+                class="w-full mt-stack-lg bg-primary text-on-primary py-4 rounded-full"
+              >
+                PROCEED TO PAYMENT
+              </button>
+              <div class="mt-stack-md text-center">
+                <button class="text-primary font-label-sm hover:underline">
+                  Apply Discount Code
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <!-- Mobile Sticky CTA (Hidden on desktop) -->
+    <div
+      class="md:hidden fixed bottom-0 left-0 w-full p-4 bg-surface/90 backdrop-blur-md border-t border-outline-variant/30 z-[60]"
+    >
+      <button
+        class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md tracking-widest hover:bg-primary-container transition-all shadow-xl active:scale-95"
+      >
+        PROCEED TO PAYMENT • $68.00
+      </button>
+    </div>
+    <!-- Footer Section -->
+
+    <script>
+      function updatePaymentSelection(input) {
+        const labels = document.querySelectorAll("label");
+        labels.forEach((label) => {
+          label.classList.remove("active-payment");
+          const radioVisual = label.querySelector(".radio-visual");
+          const dot = label.querySelector(".radio-visual div");
+          if (radioVisual) {
+            radioVisual.classList.remove("border-primary");
+            radioVisual.classList.add("border-outline");
+          }
+          if (dot) dot.classList.add("opacity-0");
+        });
+
+        if (input.checked) {
+          const parentLabel = input.closest("label");
+          parentLabel.classList.add("active-payment");
+          const radioVisual = parentLabel.querySelector(".radio-visual");
+          const dot = parentLabel.querySelector(".radio-visual div");
+          radioVisual.classList.add("border-primary");
+          radioVisual.classList.remove("border-outline");
+          dot.classList.remove("opacity-0");
+        }
+      }
+
+      // Initialize active state on load
+      document.addEventListener("DOMContentLoaded", () => {
+        const checkedInput = document.querySelector(
+          'input[name="payment"]:checked',
+        );
+        if (checkedInput) updatePaymentSelection(checkedInput);
+      });
+
+      document
+        .getElementById("paymentBtn")
+        .addEventListener("click", function () {
+          if (document.getElementById("razorpay").checked) {
+            window.location.href = "{% url 'razorpay_payment' %}";
+          } else if (document.getElementById("cod").checked) {
+            window.location.href = "{% url 'place_cod_order' %}";
+          }
+        });
+
+        document.getElementById("paymentBtn").addEventListener("click", function () {
+
+    console.log(
+        "COD:",
+        document.getElementById("cod").checked
+    );
+
+    console.log(
+        "Razorpay:",
+        document.getElementById("razorpay").checked
+    );
+
+});
+    </script>
+  </body>
+</html>
+{% endblock%}

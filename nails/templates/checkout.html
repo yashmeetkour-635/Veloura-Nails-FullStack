@@ -1,0 +1,461 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Checkout | Veloura Nails</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#ffffff",
+              "inverse-primary": "#fbb4b7",
+              "on-primary-fixed-variant": "#6b383b",
+              "surface-container-low": "#fff0f0",
+              "surface-dim": "#e8d6d5",
+              "on-secondary-container": "#696162",
+              "secondary-container": "#e8ddde",
+              "on-secondary-fixed-variant": "#4c4546",
+              "surface-bright": "#fff8f7",
+              "on-error": "#ffffff",
+              "on-primary-fixed": "#360e12",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#ffdada",
+              "inverse-on-surface": "#ffedec",
+              "inverse-surface": "#392e2e",
+              "on-tertiary": "#ffffff",
+              "on-background": "#231919",
+              "outline-variant": "#d6c2c2",
+              "on-tertiary-fixed": "#23191a",
+              "surface-container-high": "#f7e4e3",
+              "primary-container": "#c28285",
+              secondary: "#645c5e",
+              "on-primary-container": "#4a1e22",
+              "tertiary-container": "#9f8f90",
+              "on-surface-variant": "#524344",
+              outline: "#847373",
+              "on-secondary-fixed": "#201a1b",
+              "tertiary-fixed-dim": "#d4c2c3",
+              "secondary-fixed-dim": "#cfc4c5",
+              "on-surface": "#231919",
+              "tertiary-fixed": "#f1dedf",
+              background: "#fff8f7",
+              "surface-tint": "#864f52",
+              "surface-container-highest": "#f1dede",
+              "surface-variant": "#f1dede",
+              "on-tertiary-container": "#34292a",
+              "secondary-fixed": "#ebe0e1",
+              primary: "#864f52",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              error: "#ba1a1a",
+              tertiary: "#695b5c",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#504445",
+              "surface-container": "#fdeae9",
+              "primary-fixed-dim": "#fbb4b7",
+              surface: "#fff8f7",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "container-max": "1280px",
+              "unit-xs": "4px",
+              gutter: "24px",
+              "margin-mobile": "20px",
+              "unit-lg": "32px",
+              "unit-xl": "64px",
+              "margin-desktop": "64px",
+              "unit-md": "16px",
+              "unit-sm": "8px",
+            },
+            fontFamily: {
+              "display-lg": ["Playfair Display"],
+              "body-md": ["Manrope"],
+              "body-lg": ["Manrope"],
+              "headline-md": ["Playfair Display"],
+              "label-sm": ["Manrope"],
+            },
+            fontSize: {
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "label-sm": [
+                "12px",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface">
+    <main
+      class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        <!-- Left Side: Checkout Form -->
+        <div class="lg:col-span-7 space-y-8">
+          <!-- Shipping Details -->
+          <section
+            class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant"
+          >
+            <h2 class="text-headline-md text-primary mb-8">Shipping Details</h2>
+            <form id="checkoutForm"
+    class="space-y-6"
+    method="POST"
+    action="{% url 'save_checkout_data' %}" " class="space-y-6">
+     {% csrf_token %}
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="relative">
+                  <input
+                    class="w-full border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md text-on-surface placeholder:text-outline"
+                    name="customer_name"
+                    value="{{ user.first_name }}"
+                    placeholder="Full Name"
+                    type="text"
+                    required
+                  />
+                </div>
+                <div class="relative">
+                  <input
+                    class="w-full border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md text-on-surface placeholder:text-outline"
+                     name="email"
+                    placeholder="Email Address"
+                    value="{{ user.email }}"
+                    type="email"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="relative">
+                <input
+                  class="w-full border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md text-on-surface placeholder:text-outline"
+                   name="phone"
+                  placeholder="Phone Number"
+                  type="tel"
+                  required
+                />
+              </div>
+              <div class="relative">
+                <input
+                  class="w-full border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md text-on-surface placeholder:text-outline"
+                  name="address"
+                  placeholder="Address line"
+                  type="text"
+                  required
+                />
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <input
+                  class="border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md"
+                  placeholder="City"
+                  type="text"
+                  required
+                />
+                <input
+                  class="border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md"
+                  placeholder="State"
+                  type="text"
+                  required
+                />
+                <input
+                  class="border-0 border-b border-outline-variant focus:ring-0 focus:border-primary bg-transparent py-3 text-body-md"
+                  placeholder="Postal Code"
+                  type="text"
+                  required
+                />
+              </div>
+            </form>
+          </section>
+          <!-- Delivery Information -->
+          <section
+            class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant"
+          >
+            <h2 class="text-headline-md text-primary mb-8">
+              Delivery Information
+            </h2>
+            <div class="space-y-4">
+              <label
+                class="flex items-center justify-between p-5 border rounded-lg border-primary bg-surface-container-low cursor-pointer group transition-all"
+              >
+                <div class="flex items-center gap-4">
+                  <input
+                    checked=""
+                    class="text-primary focus:ring-primary h-4 w-4"
+                    name="delivery"
+                    type="radio"
+                  />
+                  <div>
+                    <p class="font-semibold text-on-surface">
+                      Standard Shipping
+                    </p>
+                    <p class="text-label-sm text-outline">
+                      Delivery in 5-7 business days
+                    </p>
+                  </div>
+                </div>
+                <span class="font-bold text-primary">FREE</span>
+              </label>
+              <label
+                class="flex items-center justify-between p-5 border rounded-lg border-outline-variant hover:border-primary/40 cursor-pointer group transition-all"
+              >
+                <div class="flex items-center gap-4">
+                  <input
+                    class="text-primary focus:ring-primary h-4 w-4"
+                    name="delivery"
+                    type="radio"
+                  />
+                  <div>
+                    <p class="font-semibold text-on-surface">
+                      Express Delivery
+                    </p>
+                    <p class="text-label-sm text-outline">
+                      Delivery in 1-2 business days
+                    </p>
+                  </div>
+                </div>
+                <span class="font-bold text-primary">₹99</span>
+              </label>
+            </div>
+          </section>
+        </div>
+        <!-- Right Side: Order Summary & Trust -->
+        <div class="lg:col-span-5 space-y-6 sticky top-32">
+          <!-- Order Summary Card -->
+          <section
+            class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant"
+          >
+            <h2 class="text-headline-md text-primary mb-8">Order Summary</h2>
+            <!-- Product Item -->
+            {% for item in cart_items %}
+
+            <div class="flex gap-4 pb-6 mb-6 border-b border-outline-variant">
+              <div
+                class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container"
+              >
+                <img
+                  src="{{ item.product.product_image.url }}"
+                  alt="{{ item.product.product_name }}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="flex-grow">
+                <div class="flex justify-between items-start">
+                  <h3 class="font-semibold text-on-surface">
+                    {{ item.product.product_name }}
+                  </h3>
+
+                  <span class="font-semibold text-primary">
+                    ₹{{ item.product.product_price }}
+                  </span>
+                </div>
+
+                <div class="mt-2 space-y-1">
+                  <p class="text-label-sm text-outline">
+                    Seller: {{ item.product.seller.shop_name }}
+                  </p>
+
+                  <p class="text-label-sm text-outline">
+                    Brand: {{ item.product.brand_name }}
+                  </p>
+
+                  <p class="text-label-sm text-outline">
+                    Category: {{ item.product.category_type }}
+                  </p>
+
+                  <p class="text-label-sm text-outline">
+                    Qty: {{ item.quantity }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {% endfor %}
+            <!-- Pricing Calculation -->
+            <div class="space-y-3 mb-8">
+              <div class="flex justify-between text-body-md text-on-surface">
+                <span>Subtotal</span>
+                <span>₹{{ total }}</span>
+              </div>
+              <div class="flex justify-between text-body-md text-on-surface">
+                <span>Shipping</span>
+                <span class="text-primary font-medium">FREE</span>
+              </div>
+              <div
+                class="pt-4 border-t border-outline-variant flex justify-between"
+              >
+                <span class="text-headline-md text-on-surface">Total</span>
+                <span class="text-headline-md text-primary">₹{{ total }}</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="placeOrderBtn"
+              class="block w-full bg-primary text-on-primary py-5 rounded-full text-label-sm uppercase tracking-widest font-bold hover:opacity-90 active:scale-[0.98] transition-all text-center"
+            >
+              Place Order
+            </button>
+
+            <p
+              class="text-center text-[10px] text-outline mt-4 uppercase tracking-tighter"
+            >
+              Secure checkout powered by Veloura Shield
+            </p>
+          </section>
+          <!-- Seller Info & Socials -->
+          <section
+            class="bg-surface-container-low p-6 rounded-xl border border-primary-fixed-dim"
+          >
+            <div class="flex items-center gap-4 mb-4">
+              <div
+                class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center border border-primary-fixed-dim text-primary italic font-semibold text-xl"
+              >
+                V
+              </div>
+              <div>
+                <h4 class="font-semibold text-primary">Veloura Nails</h4>
+                <p class="text-label-sm text-outline">
+                  Handmade Premium Press-On Nails
+                </p>
+              </div>
+            </div>
+            <div class="space-y-2 mb-6">
+              <div
+                class="flex items-center gap-2 text-label-sm text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-sm"
+                  >alternate_email</span
+                >
+                <span>@velouranails</span>
+              </div>
+              <div
+                class="flex items-center gap-2 text-label-sm text-on-surface-variant"
+              >
+                <span class="material-symbols-outlined text-sm"
+                  >support_agent</span
+                >
+                <span>support@velouranails.com (24h response)</span>
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-2 text-primary font-medium text-xs"
+            >
+              <span
+                class="material-symbols-outlined text-lg"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >verified_user</span
+              >
+              Secure Checkout Guarantee
+            </div>
+          </section>
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="flex flex-col items-center p-3 text-center">
+              <div
+                class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-2"
+              >
+                <span class="material-symbols-outlined text-xl">brush</span>
+              </div>
+              <p class="text-[10px] uppercase font-bold text-outline">
+                Handmade
+              </p>
+            </div>
+            <div class="flex flex-col items-center p-3 text-center">
+              <div
+                class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-2"
+              >
+                <span class="material-symbols-outlined text-xl">lock</span>
+              </div>
+              <p class="text-[10px] uppercase font-bold text-outline">Secure</p>
+            </div>
+            <div class="flex flex-col items-center p-3 text-center">
+              <div
+                class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-2"
+              >
+                <span class="material-symbols-outlined text-xl"
+                  >local_shipping</span
+                >
+              </div>
+              <p class="text-[10px] uppercase font-bold text-outline">
+                Fast Ship
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+<script>
+      document.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("focus", () => {
+          if (input.type !== "radio") {
+            input.parentElement.classList.add("translate-y-[-2px]");
+            input.parentElement.style.transition = "transform 0.2s ease-out";
+          }
+        });
+        input.addEventListener("blur", () => {
+          if (input.type !== "radio") {
+            input.parentElement.classList.remove("translate-y-[-2px]");
+          }
+        });
+      });
+
+      document
+        .getElementById("placeOrderBtn")
+        .addEventListener("click", function () {
+          const form = document.getElementById("checkoutForm");
+
+          if (form.checkValidity()) {
+            document.getElementById("checkoutForm").submit();
+          } else {
+            form.reportValidity();
+          }
+        });
+    </script>
+  </body>
+</html>
+{% endblock %}

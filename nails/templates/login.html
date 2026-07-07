@@ -1,0 +1,1604 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloura Nails — Login & Register</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Pompiere&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blush: #f4d6cc;
+      --rose: #d4857a;
+      --deep-rose: #b5635a;
+      --darker-rose: #9c4f48;
+      --cream: #fdf6f0;
+      --warm-white: #fffaf7;
+      --gold: #c9a96e;
+      --gold-lt: #e8d5b0;
+      --text-dark: #2c1f1b;
+      --text-mid: #7a5c56;
+      --text-lt: #b89c97;
+      --glass-bg: rgba(255, 250, 247, 0.78);
+      --glass-border: rgba(212, 133, 122, 0.16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND ── */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 60% at 10% 0%, rgba(244, 214, 204, 0.60) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(212, 133, 122, 0.30) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(201, 169, 110, 0.12) 0%, transparent 70%),
+        #fdf6f0;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+    }
+
+    .orb1 {
+      width: 480px;
+      height: 480px;
+      top: -140px;
+      left: -120px;
+      background: rgba(244, 214, 204, 0.55);
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+
+    .orb2 {
+      width: 340px;
+      height: 340px;
+      bottom: -90px;
+      right: -90px;
+      background: rgba(212, 133, 122, 0.28);
+      animation: drift 20s ease-in-out infinite alternate -7s;
+    }
+
+    .orb3 {
+      width: 260px;
+      height: 260px;
+      top: 42%;
+      left: 42%;
+      background: rgba(201, 169, 110, 0.12);
+      animation: drift 20s ease-in-out infinite alternate -13s;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(32px, 22px) scale(1.09);
+      }
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -400px 0;
+      }
+
+      100% {
+        background-position: 400px 0;
+      }
+    }
+
+    @keyframes floatUp {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(212, 133, 122, 0);
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px rgba(212, 133, 122, 0.08);
+      }
+    }
+
+    /* ── LAYOUT ── */
+    .page-grid {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      padding-top: 80px;
+    }
+
+    @media (min-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ── LEFT PANEL ── */
+    .left-panel {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .left-panel {
+        display: flex;
+      }
+    }
+
+    .left-inner {
+      margin-bottom: 64px;
+      animation: fadeIn 0.9s ease forwards;
+    }
+
+    /* Brand logo row */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .brand-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4857a, #b5635a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(181, 99, 90, 0.30);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-icon .nail-icon {
+      width: 22px;
+      height: 30px;
+      border-radius: 50px 50px 30% 30%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5));
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-dark);
+    }
+
+    .brand-name em {
+      color: var(--rose);
+      font-style: normal;
+    }
+
+    /* Premium tag */
+    .premium-tag {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-lt);
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+      background: rgba(232, 213, 176, 0.08);
+    }
+
+    /* Hero heading */
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 3.8vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-heading em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-mid);
+      max-width: 380px;
+      margin-bottom: 44px;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: flex;
+      gap: 36px;
+    }
+
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.69rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      margin-top: 5px;
+    }
+
+    /* Decorative nail shapes */
+    .nail-decor {
+      position: absolute;
+      bottom: 55px;
+      right: -10px;
+      display: flex;
+      gap: 10px;
+      opacity: 0.18;
+      transform: rotate(-15deg);
+      animation: floatUp 6s ease-in-out infinite;
+    }
+
+    .nail-shape {
+      width: 22px;
+      border-radius: 50px 50px 30% 30%;
+      background: linear-gradient(180deg, #d4857a, #f4d6cc);
+    }
+
+    /* Divider line */
+    .panel-divider {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(212, 133, 122, 0.22) 30%, rgba(212, 133, 122, 0.38) 60%, transparent);
+    }
+
+    /* Left watermark */
+    .left-wm {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(181, 99, 90, 0.30);
+    }
+
+    /* Floating nail art preview cards */
+    .preview-cards {
+      position: absolute;
+      top: 50%;
+      right: 50px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 40px;
+      overflow-y: auto;
+    }
+
+    .right-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .right-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .right-panel::-webkit-scrollbar-thumb {
+      background: #f4d6cc;
+      border-radius: 10px;
+    }
+
+    /* ── AUTH CARD ── */
+    .auth-card {
+      width: 100%;
+      max-width: 490px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 20px 72px rgba(180, 99, 90, 0.16), 0 4px 24px rgba(180, 99, 90, 0.08);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+      animation: fadeSlide 0.5s ease forwards;
+    }
+
+    .auth-card:hover {
+      box-shadow: 0 28px 88px rgba(180, 99, 90, 0.20), 0 4px 24px rgba(180, 99, 90, 0.10);
+    }
+
+    /* Mobile brand (visible only on small screens) */
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-brand {
+        display: none;
+      }
+    }
+
+    .mobile-brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4857a, #b5635a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(181, 99, 90, 0.28);
+      overflow: hidden;
+    }
+
+    .mobile-brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mobile-brand-icon .nail-icon {
+      width: 18px;
+      height: 24px;
+      border-radius: 50px 50px 30% 30%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5));
+    }
+
+    .mobile-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-dark);
+    }
+
+    .mobile-brand-name em {
+      color: var(--rose);
+      font-style: normal;
+    }
+
+    /* ── TABS ── */
+    .tab-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 20px 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, #d4857a, #c9a96e);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform 0.35s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .tab-btn.active {
+      color: var(--deep-rose);
+    }
+
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* ── FORM AREA ── */
+    .form-area {
+      padding: 36px 36px 34px;
+    }
+
+    /* Form panels */
+    .form-panel {
+      display: none;
+      animation: fadeSlide 0.4s ease forwards;
+    }
+
+    .form-panel.active {
+      display: block;
+    }
+
+    /* ── SECTION TAG ── */
+    .section-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.61rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before,
+    .section-tag::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold-lt);
+      max-width: 38px;
+    }
+
+    /* ── FIELD GROUP (floating label) ── */
+    .field-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 18px 16px 8px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-dark);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(212, 133, 122, 0.20);
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .field-group select {
+      padding-top: 18px;
+      cursor: pointer;
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 82px;
+      padding-top: 22px;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--rose);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 3.5px rgba(212, 133, 122, 0.11), 0 4px 18px rgba(212, 133, 122, 0.09);
+    }
+
+    .field-group label {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-lt);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      transform-origin: left top;
+    }
+
+    .field-group input:focus~label,
+    .field-group input:not(:placeholder-shown)~label,
+    .field-group select:focus~label,
+    .field-group select:not([value=""])~label,
+    .field-group textarea:focus~label,
+    .field-group textarea:not(:placeholder-shown)~label {
+      top: 6px;
+      font-size: 0.67rem;
+      letter-spacing: 0.06em;
+      color: var(--rose);
+      font-weight: 500;
+    }
+
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: transparent;
+    }
+
+    .pw-wrap {
+      position: relative;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-lt);
+      font-size: 1rem;
+      padding: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .pw-toggle:hover {
+      color: var(--rose);
+    }
+
+    /* ── CUSTOM CHECKBOX ── */
+    .custom-check {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid rgba(212, 133, 122, 0.4);
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .custom-check:checked {
+      background: linear-gradient(135deg, #d4857a, #b5635a);
+      border-color: transparent;
+    }
+
+    .custom-check:checked::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 7px;
+      height: 11px;
+      border: 2px solid #fff;
+      border-top: none;
+      border-left: none;
+      transform: rotate(43deg);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      margin-top: 6px;
+    }
+
+    .check-label {
+      font-size: 0.81rem;
+      color: var(--text-mid);
+      cursor: pointer;
+    }
+
+    .check-label a {
+      color: var(--rose);
+      text-decoration: none;
+    }
+
+    .check-label a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── REMEMBER / FORGOT ROW ── */
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .remember-row .spacer {
+      flex: 1;
+    }
+
+    .forgot-link {
+      font-size: 0.8rem;
+      color: var(--rose);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .forgot-link:hover {
+      opacity: 0.7;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-rose {
+      width: 100%;
+      padding: 15px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d4857a 0%, #b5635a 60%, #9c4f48 100%);
+      box-shadow: 0 8px 28px rgba(181, 99, 90, 0.36);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .btn-rose::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+      background-size: 400px 100%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(181, 99, 90, 0.44);
+    }
+
+    .btn-rose:hover::after {
+      opacity: 1;
+      animation: shimmer 1.2s ease;
+    }
+
+    .btn-rose:active {
+      transform: translateY(0);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 15px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e8d5b0 0%, #c9a96e 100%);
+      box-shadow: 0 6px 22px rgba(201, 169, 110, 0.30);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      margin-top: 10px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(201, 169, 110, 0.42);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-gold i {
+      color: var(--gold);
+    }
+
+    /* ── ROLE TOGGLE ── */
+    .role-toggle {
+      display: flex;
+      border: 1px solid rgba(212, 133, 122, 0.18);
+      border-radius: 999px;
+      padding: 4px;
+      background: rgba(253, 246, 240, 0.65);
+      margin-bottom: 26px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 10px 16px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.77rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .role-btn.active {
+      background: linear-gradient(135deg, #d4857a, #b5635a);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(181, 99, 90, 0.35);
+    }
+
+    /* ── SOCIAL DIVIDER ── */
+    .social-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .social-divider::before,
+    .social-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 133, 122, 0.25), transparent);
+    }
+
+    .social-divider span {
+      font-size: 0.71rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-lt);
+      white-space: nowrap;
+    }
+
+    /* ── SOCIAL BUTTONS ── */
+    .social-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid rgba(212, 133, 122, 0.18);
+      border-radius: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--rose);
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(212, 133, 122, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .fa-google {
+      background: linear-gradient(135deg, #4285F4, #EA4335, #FBBC05, #34A853);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ── SWITCH LINK ── */
+    .switch-link-row {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.81rem;
+      color: var(--text-lt);
+    }
+
+    .switch-link {
+      color: var(--rose);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(212, 133, 122, 0.4);
+      transition: border-color 0.2s ease;
+    }
+
+    .switch-link:hover {
+      border-color: var(--rose);
+    }
+
+    /* ── SELLER BADGE NOTICE ── */
+    .seller-badge-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(to right, rgba(201, 169, 110, 0.08), rgba(212, 133, 122, 0.08));
+      border: 1px solid rgba(201, 169, 110, 0.25);
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .seller-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #e8d5b0, #c9a96e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(201, 169, 110, 0.28);
+    }
+
+    .seller-badge-icon i {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .seller-badge-text {
+      font-size: 0.77rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .seller-badge-text strong {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-dark);
+      margin-bottom: 2px;
+    }
+
+    /* ── MESSAGE ── */
+    .msg {
+      display: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.81rem;
+    }
+
+    .msg.error {
+      display: block;
+      background: rgba(220, 80, 80, 0.07);
+      border: 1px solid rgba(220, 80, 80, 0.22);
+      color: #c04040;
+    }
+
+    .msg.success {
+      display: block;
+      background: rgba(100, 180, 120, 0.08);
+      border: 1px solid rgba(100, 180, 120, 0.25);
+      color: #3a9055;
+    }
+
+    /* ── INPUT ICON SUPPORT ── */
+    .field-has-icon input {
+      padding-left: 44px;
+    }
+
+    .field-has-icon label {
+      left: 44px;
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-lt);
+      font-size: 0.92rem;
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    .field-group:focus-within .field-icon {
+      color: var(--rose);
+    }
+
+    /* ── SCROLL ── */
+    .right-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .right-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .right-panel::-webkit-scrollbar-thumb {
+      background: var(--blush);
+      border-radius: 10px;
+    }
+
+    /* ── Select arrow ── */
+    .field-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23b89c97' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+
+    /* ── STEP INDICATOR ── */
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(212, 133, 122, 0.22);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      background: var(--rose);
+      transform: scale(1.25);
+    }
+
+    .step-dot.done {
+      background: var(--gold);
+    }
+
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(212, 133, 122, 0.15);
+      max-width: 40px;
+    }
+
+    /* ── FILE UPLOAD ── */
+    .file-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1.5px dashed rgba(212, 133, 122, 0.35);
+      border-radius: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+      font-size: 0.82rem;
+      color: var(--text-lt);
+    }
+
+    .file-field:hover {
+      border-color: var(--rose);
+      background: rgba(244, 214, 204, 0.15);
+    }
+
+    /* ── Shimmer loader ── */
+    .btn-loading {
+      background: linear-gradient(90deg, #d4857a 0%, #e8b5ae 50%, #d4857a 100%) !important;
+      background-size: 400px 100% !important;
+      animation: shimmer 1.2s ease infinite !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="h-20 w-full bg-[#FDF3F8]/80 backdrop-blur-sm fixed top-0 left-0 z-50">
+  <div class="h-20 flex items-center justify-between px-6 max-w-7xl mx-auto">
+
+    <!-- Logo -->
+    <a href="{% url 'index' %}">
+      <img src="{% static 'images/veloura nails.png' %}"
+           class="h-14 w-14 rounded-full"
+           alt="logo">
+    </a>
+
+    <!-- Brand -->
+    <p style="font-family:'Pompiere',sans-serif; color:#B76E79; font-weight:700; font-size:1.5rem;
+              text-shadow:0 4px 10px rgba(183,110,121,0.3);">
+      Veloura Nails
+    </p>
+
+    <!-- Desktop Menu -->
+    <div class="hidden sm:flex items-center space-x-6">
+      <a href="{% url 'index' %}"
+         style="font-family:'Pompiere',sans-serif; font-size:1.25rem; color:#B76E79;">
+         Home
+      </a>
+      <a href="{% url 'about' %}"
+         style="font-family:'Pompiere',sans-serif; font-size:1.25rem; color:#7a5c56;">
+         About
+      </a>
+      <a href="{% url 'product' %}"
+         style="font-family:'Pompiere',sans-serif; font-size:1.25rem; color:#7a5c56;">
+         Product
+      </a>
+      <a href="{% url 'contact' %}"
+         style="font-family:'Pompiere',sans-serif; font-size:1.25rem; color:#7a5c56;">
+         Contact
+      </a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button id="menu-btn" class="sm:hidden text-2xl" style="color:#AA3D7B;">☰</button>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 flex flex-col items-center justify-center
+     space-y-8 text-2xl transform translate-x-full transition duration-500 z-[999]"
+     style="background:#FDF3F8;">
+  <button id="close-btn" class="absolute top-6 right-6 text-3xl cursor-pointer" style="color:#AA3D7B;">✕</button>
+  <a href="{% url 'index' %}"  style="font-family:'Pompiere',sans-serif; color:#B76E79;">Home</a>
+  <a href="{% url 'about' %}"  style="font-family:'Pompiere',sans-serif; color:#7a5c56;">About</a>
+  <a href="{% url 'product' %}" style="font-family:'Pompiere',sans-serif; color:#7a5c56;">Product</a>
+  <a href="{% url 'contact' %}" style="font-family:'Pompiere',sans-serif; color:#7a5c56;">Contact</a>
+</div>
+
+
+  <!-- Background layers -->
+  <div class="bg-canvas"></div>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="page-grid">
+
+    <!-- ══════════════ LEFT PANEL ══════════════ -->
+    <div class="left-panel">
+      <div class="left-inner">
+
+        <!-- Brand -->
+        <div class="brand-row">
+          <div class="brand-icon">
+            <img src="{% static 'images/veloura_nails.jpeg' %}" alt="Veloura Nails"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+            <div class="nail-icon" style="display:none;"></div>
+          </div>
+          <span class="brand-name">Veloura <em>Nails</em></span>
+        </div>
+
+        <!-- Tag -->
+        <div class="premium-tag"> Premium Beauty Platform </div>
+
+        <!-- Heading -->
+        <h1 class="hero-heading">
+          Handcrafted<br>
+          <em>Elegance</em> for<br>
+          your Fingertips.
+        </h1>
+
+        <!-- Sub -->
+        <p class="hero-sub">
+          Join our exclusive community of beauty lovers and artisan sellers. Discover, create, and share the art of
+          premium press-on nails.
+        </p>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div>
+            <div class="stat-val">10K+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div>
+            <div class="stat-val">500+</div>
+            <div class="stat-label">Artisan Designs</div>
+          </div>
+          <div>
+            <div class="stat-val">98%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nail decor shapes -->
+      <div class="nail-decor">
+        <div class="nail-shape" style="height:60px;"></div>
+        <div class="nail-shape" style="height:80px;margin-top:10px;"></div>
+        <div class="nail-shape" style="height:70px;margin-top:5px;"></div>
+        <div class="nail-shape" style="height:75px;margin-top:8px;"></div>
+        <div class="nail-shape" style="height:55px;"></div>
+      </div>
+
+      <div class="panel-divider"></div>
+      <div class="left-wm">© 2024 Veloura Nails</div>
+    </div><!-- /left-panel -->
+
+    <!-- ══════════════ RIGHT PANEL ══════════════ -->
+    <div class="right-panel">
+
+      <!-- Mobile brand (hidden on desktop) -->
+      <div class="mobile-brand">
+        <div class="mobile-brand-icon">
+          <img src="{% static 'images/veloura nails.png' %}" alt="Veloura Nails"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+          <div class="nail-icon" style="display:none;"></div>
+        </div>
+        <span class="mobile-brand-name">Veloura <em>Nails</em></span>
+      </div>
+
+      <div class="auth-card">
+
+        <!-- Tab header -->
+        <div class="tab-header">
+          <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login</button>
+          <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <div class="form-area">
+
+          <!-- ─────────────── LOGIN PANEL ─────────────── -->
+          <div class="form-panel active" id="panelLogin">
+            <div id="loginMsg" class="msg"></div>
+
+            <div class="section-tag">Welcome Back</div>
+              {% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+            <form id="loginForm"  method="post" >
+              {% csrf_token %}
+              <input type="hidden" name="login_submit" value="1">
+              <div class="field-group field-has-icon">
+                <i class="fa-regular fa-user field-icon"></i>
+                <input type="text" name="username" placeholder=" " required>
+                <label>Username</label>
+              </div>
+
+              <div class="field-group pw-wrap field-has-icon">
+                <i class="fa-solid fa-lock field-icon"></i>
+                <input type="password" name="password" id="loginPw" placeholder=" " required />
+                <label for="loginPw">Password</label>
+                <button type="button" class="pw-toggle" onclick="togglePw('loginPw',this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+
+              <div class="remember-row">
+                <input type="checkbox" class="custom-check" id="rememberMe" name="remember_me" />
+                <label class="check-label" for="rememberMe" style="margin:0;">Remember me</label>
+                <div class="spacer"></div>
+                <a href="#" class="forgot-link">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="btn-rose" id="loginSubmitBtn">
+                Sign In &nbsp;<i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+          
+
+
+            <p class="switch-link-row">
+              Don't have an account? <a href="#" class="switch-link"
+                onclick="switchTab('register');return false;">Register now</a>
+            </p>
+          </div><!-- /panelLogin -->
+
+          <!-- ─────────────── REGISTER PANEL ─────────────── -->
+          <div class="form-panel" id="panelRegister">
+            <div id="registerMsg" class="msg"></div>
+
+            <!-- Role toggle -->
+            <div class="role-toggle">
+              <button class="role-btn active" id="roleUser" onclick="switchRole('user')">
+                <i class="fa-regular fa-user" style="margin-right:6px;"></i> User
+              </button>
+              <button class="role-btn" id="roleSeller" onclick="switchRole('seller')">
+                <i class="fa-solid fa-store" style="margin-right:6px;"></i> Seller
+              </button>
+            </div>
+
+            <!-- ── USER FORM ── -->
+       {% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+            <div id="userForm">
+              <div class="section-tag">Personal Info</div>
+              <form id="userRegForm" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="user_register" value="1" />
+                <input type="hidden" name="role" value="user" />
+
+                <div class="field-group field-has-icon">
+                  <i class="fa-regular fa-user field-icon"></i>
+                  <input type="text" name="full_name" id="uName" placeholder=" " required />
+                  <label for="uName">Full Name</label>
+                </div>
+
+                <div class="field-group field-has-icon">
+                <i class="fa-regular fa-user field-icon"></i>
+                <input type="text" name="username" placeholder=" " required>
+                <label>Username</label>
+              </div>
+
+                <div class="field-group field-has-icon">
+                  <i class="fa-regular fa-envelope field-icon"></i>
+                  <input type="email" name="email" id="uEmail" placeholder=" " required />
+                  <label for="uEmail">Email Address</label>
+                </div>
+                <div class="field-group field-has-icon">
+                  <i class="fa-solid fa-phone field-icon"></i>
+                  <input type="tel" name="phone" id="uPhone" placeholder=" " />
+                  <label for="uPhone">Phone Number</label>
+                </div>
+                <div class="field-group pw-wrap field-has-icon">
+                  <i class="fa-solid fa-lock field-icon"></i>
+                  <input type="password" name="password1" id="uPw" placeholder=" " required />
+                  <label for="uPw">Password</label>
+                  <button type="button" class="pw-toggle" onclick="togglePw('uPw',this)">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <div class="field-group pw-wrap field-has-icon">
+                  <i class="fa-solid fa-lock field-icon"></i>
+                  <input type="password" name="password2" id="uPw2" placeholder=" " required />
+                  <label for="uPw2">Confirm Password</label>
+                  <button type="button" class="pw-toggle" onclick="togglePw('uPw2',this)">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                
+                <button type="submit" class="btn-rose">
+                  Create Account &nbsp;<i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </form>
+
+
+            </div><!-- /userForm -->
+
+            <!-- ── SELLER FORM ── -->
+            <div id="sellerForm" style="display:none;">
+
+              <div class="seller-badge-notice">
+                <div class="seller-badge-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="seller-badge-text">
+                  <strong>Seller Verification Required</strong>
+                  Complete all details to receive your verified seller badge and start selling on Veloura Nails.
+                </div>
+              </div>
+                {% if messages %}
+    {% for message in messages %}
+        <div class="msg {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+              <form id="sellerRegForm" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="seller_register" value="1" />
+                <input type="hidden" name="role" value="seller" />
+
+                <div class="section-tag">Business Info</div>
+
+                <div class="field-group field-has-icon">
+                  <i class="fa-regular fa-user field-icon"></i>
+                  <input type="text" name="full_name" id="sName" placeholder=" " required />
+                  <label for="sName">Full Name</label>
+                </div>
+
+                <div class="field-group field-has-icon">
+                <i class="fa-regular fa-user field-icon"></i>
+                <input type="text" name="username" placeholder=" " required>
+                <label>Username</label>
+              </div>
+
+                <div class="field-group field-has-icon">
+                  <i class="fa-regular fa-envelope field-icon"></i>
+                  <input type="email" name="email" id="sEmail" placeholder=" " required />
+                  <label for="sEmail">Email Address</label>
+                </div>
+                <div class="field-group field-has-icon">
+                  <i class="fa-solid fa-store field-icon"></i>
+                  <input type="text" name="shop_name" id="shopName" placeholder=" " required />
+                  <label for="shopName">Shop Name</label>
+                </div>
+                <div class="field-group">
+                  <select name="business_category" id="bizCat" required>
+                    <option value=""></option>
+                    <option value="nail_art">Nail Art</option>
+                    <option value="press_on">Press-On Nails</option>
+                    <option value="nail_tools">Nail Tools & Accessories</option>
+                    <option value="nail_care">Nail Care Products</option>
+                    <option value="salon_services">Salon Services</option>
+                    <option value="other">Other Beauty</option>
+                  </select>
+                  <label for="bizCat">Business Category</label>
+                </div>
+                <div class="field-group pw-wrap field-has-icon">
+                  <i class="fa-solid fa-lock field-icon"></i>
+                  <input type="password" name="password1" id="sPw" placeholder=" " required />
+                  <label for="sPw">Password</label>
+                  <button type="button" class="pw-toggle" onclick="togglePw('sPw',this)">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <div class="field-group pw-wrap field-has-icon">
+                  <i class="fa-solid fa-lock field-icon"></i>
+                  <input type="password" name="password2" id="sPw2" placeholder=" " required />
+                  <label for="sPw2">Confirm Password</label>
+                  <button type="button" class="pw-toggle" onclick="togglePw('sPw2',this)">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+
+        
+
+                <button type="submit" class="btn-gold">
+                  Submit for Verification &nbsp;<i class="fa-solid fa-star"></i>
+                </button>
+              </form>
+            </div><!-- /sellerForm -->
+
+            <p class="switch-link-row">
+              Already have an account? <a href="#" class="switch-link" onclick="switchTab('login');return false;">Sign
+                in</a>
+            </p>
+          </div><!-- /panelRegister -->
+
+        </div><!-- /form-area -->
+      </div><!-- /auth-card -->
+    </div><!-- /right-panel -->
+  </div><!-- /page-grid -->
+
+<script>
+
+   window.onload = function () {
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("login") === "true") {
+
+            // Switch to login tab
+            switchTab('login');
+
+            // Remove query parameter from URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    };
+  /* ── Tab switching ── */
+  function switchTab(tab) {
+    ['Login', 'Register'].forEach(t => {
+      document.getElementById('tab' + t).classList.remove('active');
+      document.getElementById('panel' + t).classList.remove('active');
+    });
+
+    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+    document.getElementById('panel' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+  }
+
+  /* ── Role switching ── */
+  function switchRole(role) {
+    const uBtn = document.getElementById('roleUser');
+    const sBtn = document.getElementById('roleSeller');
+
+    if (role === 'user') {
+      uBtn.classList.add('active');
+      sBtn.classList.remove('active');
+
+      document.getElementById('userForm').style.display = 'block';
+      document.getElementById('sellerForm').style.display = 'none';
+    } else {
+      sBtn.classList.add('active');
+      uBtn.classList.remove('active');
+
+      document.getElementById('sellerForm').style.display = 'block';
+      document.getElementById('userForm').style.display = 'none';
+    }
+  }
+
+  /* ── Password toggle ── */
+  function togglePw(id, btn) {
+    const inp = document.getElementById(id);
+    const icon = btn.querySelector('i');
+
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.className = 'fa-regular fa-eye-slash';
+    } else {
+      inp.type = 'password';
+      icon.className = 'fa-regular fa-eye';
+    }
+  }
+
+  /* ── Show message ── */
+  function showMsg(id, text, type) {
+    const el = document.getElementById(id);
+
+    el.textContent = text;
+    el.className = 'msg ' + type;
+
+    setTimeout(() => {
+      el.className = 'msg';
+    }, 5000);
+  }
+
+  /* ── Button loading ── */
+  function setBtnLoading(btn, loading, originalHTML) {
+
+    if (loading) {
+      btn.dataset.original = btn.innerHTML;
+
+      btn.innerHTML =
+        'Please wait... <i class="fa-solid fa-spinner fa-spin"></i>';
+
+      btn.disabled = true;
+
+    } else {
+
+      btn.innerHTML = originalHTML || btn.dataset.original;
+      btn.disabled = false;
+    }
+  }
+
+  /* ── LOGIN FORM ── */
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+
+    const username = this.querySelector('input[name="username"]').value.trim();
+    const pw = document.getElementById('loginPw').value;
+
+    if (!username || !pw) {
+      e.preventDefault();
+      showMsg('loginMsg', 'Please fill all fields.', 'error');
+      return;
+    }
+
+    const btn = this.querySelector('button[type="submit"]');
+    setBtnLoading(btn, true);
+  });
+
+  /* ── USER REGISTER ── */
+  document.getElementById('userRegForm').addEventListener('submit', function (e) {
+
+    const pw = document.getElementById('uPw').value;
+    const pw2 = document.getElementById('uPw2').value;
+
+    if (pw !== pw2) {
+      e.preventDefault();
+      showMsg('registerMsg', 'Passwords do not match.', 'error');
+      return;
+    }
+
+    if (pw.length < 8) {
+      e.preventDefault();
+      showMsg('registerMsg', 'Password must be at least 8 characters.', 'error');
+      return;
+    }
+
+    const btn = this.querySelector('button[type="submit"]');
+    setBtnLoading(btn, true);
+  });
+
+  /* ── SELLER REGISTER ── */
+  document.getElementById('sellerRegForm').addEventListener('submit', function (e) {
+
+    const pw = document.getElementById('sPw').value;
+    const pw2 = document.getElementById('sPw2').value;
+
+    if (pw !== pw2) {
+      e.preventDefault();
+      showMsg('registerMsg', 'Passwords do not match.', 'error');
+      return;
+    }
+
+    if (pw.length < 8) {
+      e.preventDefault();
+      showMsg('registerMsg', 'Password must be at least 8 characters.', 'error');
+      return;
+    }
+
+    const btn = this.querySelector('button[type="submit"]');
+    setBtnLoading(btn, true);
+  });
+
+  /* ── MOBILE MENU ── */
+const menuBtn = document.getElementById("menu-btn");
+const closeBtn = document.getElementById("close-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+
+menuBtn.addEventListener("click", () => mobileMenu.classList.remove("translate-x-full"));
+closeBtn.addEventListener("click", () => mobileMenu.classList.add("translate-x-full"));
+
+</script>
+</body>
+
+</html>

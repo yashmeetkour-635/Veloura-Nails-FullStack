@@ -1,0 +1,88 @@
+    * { box-sizing: border-box; }
+    .princess-sofia-regular { font-family: "Princess Sofia", cursive; font-weight: 400; }
+    .style-script-regular   { font-family: "Style Script", cursive; font-weight: 400; }
+    .pompiere-regular        { font-family: "Pompiere", sans-serif; font-weight: 400; }
+
+    body { background: #FDF3F8; margin: 0; }
+
+    /* ---- HERO ---- */
+    .about-hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff1f5 0%, #ffe4ec 50%, #f8cdda 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 120px 24px 80px;
+    }
+    .about-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(183,110,121,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .floating-pill {
+      position: absolute; background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px); border-radius: 999px;
+      padding: 8px 20px; font-size: 12px; letter-spacing: 0.12em;
+      color: #B76E79; border: 1px solid rgba(183,110,121,0.2);
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .floating-pill:nth-child(2) { animation-delay: 1s; }
+    .floating-pill:nth-child(3) { animation-delay: 2s; }
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* ---- TIMELINE ---- */
+    .timeline-line {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+      background: linear-gradient(to bottom, transparent, #f5b8cd 20%, #f5b8cd 80%, transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #B76E79; border: 3px solid #FDF3F8;
+      box-shadow: 0 0 0 3px rgba(183,110,121,0.25);
+      position: absolute; left: 50%; transform: translateX(-50%);
+      top: 24px;
+    }
+
+    /* ---- TEAM CARD ---- */
+    .team-card {
+      background: white; border-radius: 28px;
+      overflow: hidden; border: 1px solid rgba(245,184,205,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(183,110,121,0.2); }
+    .team-avatar {
+      width: 100%; aspect-ratio: 1/1; object-fit: cover;
+      background: linear-gradient(135deg, #ffe4ec, #f8cdda);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+    }
+
+    /* ---- VALUES ---- */
+    .value-card {
+      background: white; border-radius: 24px;
+      padding: 36px 28px; border: 1px solid rgba(245,184,205,0.35);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative; overflow: hidden;
+    }
+    .value-card::after {
+      content: ""; position: absolute; bottom: -30px; right: -30px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(183,110,121,0.08), transparent 70%);
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(183,110,121,0.15); }
+
+    /* ---- NAV ---- */
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 50; background: rgba(253,243,248,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(245,184,205,0.3); }
+
+    /* ---- SCROLL REVEAL ---- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- STAT ---- */
+    .stat-num {
+      font-family: "Style Script", cursive; font-size: clamp(48px, 6vw, 80px);
+      color: #B76E79; line-height: 1;
+    }

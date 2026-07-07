@@ -1,0 +1,246 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Veloura Nails | Curated Press-On Collection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fff8f8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#fef0f3",
+                        "secondary-container": "#feaab6",
+                        "tertiary-fixed": "#e9e0e5",
+                        "on-error": "#ffffff",
+                        "surface": "#fff8f8",
+                        "ivory-base": "#FDF0F8",
+                        "on-tertiary-container": "#ece2e7",
+                        "blush-mist": "#F6EEF2",
+                        "inverse-surface": "#362f31",
+                        "primary-fixed-dim": "#ffafd4",
+                        "surface-container-highest": "#ecdfe2",
+                        "surface-tint": "#a03573",
+                        "secondary": "#8c4b55",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#ffdce9",
+                        "on-secondary-fixed": "#3a0915",
+                        "on-surface": "#201a1c",
+                        "secondary-fixed-dim": "#ffb2bc",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#aa3d7b",
+                        "on-secondary-fixed-variant": "#70343e",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#821a5a",
+                        "primary": "#8c2362",
+                        "on-surface-variant": "#544249",
+                        "rose-gold": "#B76E79",
+                        "tertiary-fixed-dim": "#cdc4c9",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#3d0027",
+                        "on-secondary-container": "#7a3c46",
+                        "secondary-fixed": "#ffd9dd",
+                        "primary-fixed": "#ffd8e8",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#e4d7d9",
+                        "on-background": "#201a1c",
+                        "inverse-primary": "#ffafd4",
+                        "outline": "#87717a",
+                        "deep-magenta": "#AA3D7B",
+                        "tertiary": "#524c50",
+                        "on-tertiary-fixed": "#1f1a1e",
+                        "inverse-on-surface": "#fbedf0",
+                        "on-tertiary-fixed-variant": "#4b4549",
+                        "surface-bright": "#fff8f8",
+                        "tertiary-container": "#6b6468",
+                        "surface-container": "#f8ebed",
+                        "surface-variant": "#ecdfe2",
+                        "surface-container-high": "#f2e5e8",
+                        "outline-variant": "#d9c0c9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "section-padding-mobile": "40px",
+                        "section-padding-desktop": "80px",
+                        "container-max-width": "1280px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "body-md": ["Manrope"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "button": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(255, 248, 248, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .product-card-shadow {
+            box-shadow: 0 10px 30px rgba(170, 61, 123, 0.04);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F6EEF2;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #B76E79;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+
+<main class="max-w-7xl mx-auto px-6 py-12 mt-20">
+
+
+<!-- Header -->
+<section class="text-center mb-12">
+    <p class="uppercase tracking-[4px] text-pink-500 text-sm">
+        Our Collection
+    </p>
+
+    <h1 class="text-5xl font-bold text-pink-700">
+        Products
+    </h1>
+
+    <div class="w-24 h-[2px] bg-pink-500 mx-auto mt-4"></div>
+</section>
+
+<!-- Product Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+    {% for product in products %}
+
+    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 transition-all duration-300">
+
+        <!-- Product Image -->
+        <div class="relative h-64 overflow-hidden">
+
+            <img
+                src="{{ product.product_image.url }}"
+                alt="{{ product.product_name }}"
+                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+            >
+
+            <!-- Wishlist Heart -->
+       <a href="{% url 'addtowishlist' product.id %}"
+   class="absolute top-3 right-3 z-10 bg-white/90 w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:scale-110 transition">
+
+    {% if product.id in wishlist_products %}
+
+        <span class="material-symbols-outlined text-red-500"
+              style="font-variation-settings:'FILL' 1;">
+            favorite
+        </span>
+
+    {% else %}
+
+        <span class="material-symbols-outlined text-gray-300 hover:text-red-500 transition">
+            favorite
+        </span>
+
+    {% endif %}
+
+</a>
+
+        </div>
+
+        <!-- Product Info -->
+        <div class="p-5">
+
+            <h3 class="text-xl font-semibold mb-2">
+                {{ product.product_name }}
+            </h3>
+
+            <p class="text-gray-500 text-sm mb-3">
+                {{ product.category_type }}
+            </p>
+
+            <div class="flex justify-between items-center mb-4">
+
+                <span class="text-pink-700 font-bold text-xl">
+                    ₹{{ product.product_price }}
+                </span>
+
+            </div>
+
+            <div class="flex gap-2">
+
+                <a href="{% url 'productdetail' product.id %}"
+                   class="flex-1 border border-pink-500 text-pink-500 py-2 rounded-lg text-center hover:bg-pink-500 hover:text-white transition">
+
+                    View Details
+
+                </a>
+
+                <a href="{% url 'addtocart' product.id %}"
+                   class="w-12 h-12 bg-pink-700 text-white rounded-lg flex items-center justify-center hover:bg-pink-800">
+
+                    <span class="material-symbols-outlined">
+                        add_shopping_cart
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-span-full text-center py-20">
+
+        <h3 class="text-3xl font-bold text-gray-500">
+            No Products Available
+        </h3>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</main>
+
+{% endblock %}

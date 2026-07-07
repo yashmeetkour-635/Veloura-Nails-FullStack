@@ -1,0 +1,336 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<!-- ADD PRODUCT PAGE -->
+
+<main class="flex min-h-screen w-full relative pt-20">
+  
+  <!-- Background Blob -->
+  <div
+    class="absolute top-[-20%] left-[-10%] w-[800px] h-[800px] bg-[#8e4b43]/5 rounded-full blur-[120px] animate-pulse"
+  ></div>
+
+  <!-- LEFT SIDE -->
+  <section
+    class="hidden lg:flex w-5/12 relative sticky top-20 h-[calc(100vh-80px)]"
+  >
+    <img
+      class="absolute inset-0 w-full h-full object-cover"
+      src="{% static 'images/Add_productimg.jpg' %}"
+      alt="Luxury Nails"
+    />
+
+    <!-- DARK OVERLAY -->
+    <div class="absolute inset-0 bg-black/45"></div>
+
+    <div
+      class="relative z-10 flex items-center justify-center p-20 w-full h-full text-center"
+    >
+      <div class="space-y-6 flex flex-col items-center">
+        <h1
+          class="text-7xl leading-[0.9] text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          Craft Your
+          <br />
+          <span class="italic"> Legacy </span>
+        </h1>
+        <p
+          class="max-w-md text-2xl leading-relaxed text-white/90 italic drop-shadow-md text-center"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          Transforming creative vision into curated masterpieces.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT SIDE -->
+  <section
+    class="w-full lg:w-7/12 overflow-y-auto relative bg-[#fff8f6]/50 flex flex-col items-center py-16 px-8 lg:px-28"
+  >
+    <div class="w-full max-w-2xl">
+      <!-- Header -->
+      <header class="mb-14">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-1.5 h-1.5 rounded-full bg-[#8e4b43]"></div>
+
+          <span
+            class="text-[11px] tracking-[0.35em] uppercase font-bold text-[#8e4b43]"
+            style="font-family: &quot;Epilogue&quot;, sans-serif"
+          >
+            Collection Curator
+          </span>
+        </div>
+
+        <h2
+          class="text-6xl text-[#8e4b43] italic"
+          style="font-family: &quot;Cormorant Garamond&quot;, serif"
+        >
+          New Masterpiece
+        </h2>
+
+        <p class="text-[#8e4b43]/60 text-sm mt-2 tracking-widest uppercase">
+          Document the essence of your creation.
+        </p>
+      </header>
+
+      <!-- FORM -->
+      <form
+        class="space-y-8"
+        id="masterpieceForm"
+        method="post"
+        action="product_data"
+        enctype="multipart/form-data"
+      >
+        {% csrf_token %}
+        <!-- Top Fields -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Name
+            </label>
+
+            <div
+              class="border-b border-[#8e4b43]/20 flex items-center gap-4 py-3"
+            >
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Cat eye nails"
+                name="product_name"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Brand Name
+            </label>
+
+            <div
+              class="border-b border-[#8e4b43]/20 flex items-center gap-4 py-3"
+            >
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Shills"
+                name="brand_name"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- SELECTS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Category
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <select
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold appearance-none cursor-pointer text-[#8e4b43] outline-none"
+                name="category"
+              >
+                <option>Press On Nails</option>
+                <option>Nail Products</option>
+                <option>Nail Care</option>
+                <option>Nail Tools</option>
+                <option>Accessories</option>
+                <option>Custom Nails</option>
+                <option>Luxury Collection</option>
+                <option>Bridal Collection</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Category Type
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <select
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold appearance-none cursor-pointer text-[#8e4b43] outline-none"
+                name="category_type"
+              >
+                <option>Glossy</option>
+                <option>Matte</option>
+                <option>Chrome</option>
+                <option>Cat Eye</option>
+                <option>Glitter</option>
+                <option>Shimmer</option>
+                <option>Pearl Finish</option>
+                <option>Metallic</option>
+                <option>Velvet Finish</option>
+                <option>French Finish</option>
+                <option>Jelly Finish</option>
+                <option>Ombre</option>
+                <option>3D Art</option>
+                <option>Minimalist</option>
+                <option>Luxury Embellished</option>
+                <option>Transparent</option>
+                <option>Marble Effect</option>
+                <option>Holographic</option>
+                <option>Diamond Dust</option>
+                <option>Soft Nude</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div>
+          <label
+            class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+          >
+            Product Description
+          </label>
+
+          <div class="border border-[#8e4b43]/20 rounded-2xl p-5">
+            <textarea
+              rows="5"
+              class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold resize-none text-[#8e4b43] outline-none"
+              placeholder="Describe the soul and inspiration of this piece..."
+              name="product_description"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- BOTTOM INPUTS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-8">
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Quantity
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <input
+                type="number"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Qty"
+                name="product_quantity"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Colour
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="Hex / Name"
+                name="product_color"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Price
+            </label>
+
+            <div class="border-b border-[#8e4b43]/20 py-3">
+              <input
+                type="text"
+                class="bg-transparent border-none focus:ring-0 w-full p-0 text-base font-bold text-[#8e4b43] outline-none"
+                placeholder="0.00"
+                name="product_price"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE -->
+        <!-- PRODUCT IMAGES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- FRONT IMAGE -->
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Front Image
+            </label>
+
+            <div
+              class="relative w-full h-52 rounded-[30px] border border-dashed border-[#8e4b43]/20 flex flex-col items-center justify-center hover:bg-[#8e4b43]/5 transition-all duration-500 cursor-pointer overflow-hidden"
+            >
+              <input
+                type="file"
+                class="absolute inset-0 opacity-0 cursor-pointer"
+                name="product_image"
+                accept="image/*"
+              />
+
+              <span class="text-sm font-bold text-[#8e4b43]">
+                Upload Front Image
+              </span>
+            </div>
+          </div>
+
+          <!-- BACK IMAGE -->
+          <div>
+            <label
+              class="text-[12px] tracking-[0.25em] uppercase text-[#8e4b43] font-bold mb-2 block"
+            >
+              Product Back Image
+            </label>
+
+            <div
+              class="relative w-full h-52 rounded-[30px] border border-dashed border-[#8e4b43]/20 flex flex-col items-center justify-center hover:bg-[#8e4b43]/5 transition-all duration-500 cursor-pointer overflow-hidden"
+            >
+              <input
+                type="file"
+                class="absolute inset-0 opacity-0 cursor-pointer"
+                name="product_image2"
+                accept="image/*"
+              />
+
+              <span class="text-sm font-bold text-[#8e4b43]">
+                Upload Back Image
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUTTON -->
+<div class="pt-2">
+    <button
+        type="submit"
+        class="w-full py-5 rounded-full text-white text-xs font-bold tracking-[0.45em] uppercase shadow-xl bg-[#8e4b43] hover:bg-[#b5635a] transition-all duration-300"
+    >
+        Publish to Collection
+    </button>
+</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById("masterpieceForm");
+
+  form.addEventListener("submit", () => {
+    alert("Product Added Successfully!");
+  });
+</script>
+
+{% endblock %}

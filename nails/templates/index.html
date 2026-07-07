@@ -1,0 +1,452 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nailss</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Princess+Sofia&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Princess+Sofia&family=Style+Script&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Pompiere&family=Princess+Sofia&family=Style+Script&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="{% static 'images/veloura nails.png' %}" type="image/x-icon">
+
+
+</head>
+
+<body>
+ 
+   {% include "header.html" %}
+ 
+
+
+  <!----------- Hero Section ----------->
+  
+  <div id="hero" class="min-h-screen bg-[#F6EEF2] flex items-center justify-center px-4 sm:px-6">
+
+    <div class="relative w-full max-w-6xl 
+              h-[400px] sm:h-[500px] md:h-[550px] 
+              rounded-[25px] sm:rounded-[40px] 
+              overflow-hidden shadow-lg">
+
+      <!-- Background -->
+      <div class="absolute inset-0 
+        bg-[url('{% static "images/veloura_nails.jpeg" %}')] bg-cover bg-center">
+      </div>
+
+      <!-- LEFT FADE -->
+      <div class="absolute top-0 left-0 h-full 
+        w-[80%] sm:w-[60%] md:w-[45%] 
+        bg-gradient-to-r 
+        from-[#FBF2F6] 
+        via-[#F6EEF2]/70 
+        to-transparent">
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 h-full flex items-center">
+        <div class="px-5 sm:px-10 
+                  max-w-xs sm:max-w-md md:max-w-lg">
+
+          <!-- Tag -->
+          <span class="text-[10px] sm:text-xs tracking-widest 
+                     bg-white/70 px-3 sm:px-4 py-1 rounded-full text-gray-600">
+            PREMIUM COLLECTION
+          </span>
+
+          <!-- Heading -->
+          <h1 class="mt-4 sm:mt-6 
+                   text-2xl sm:text-4xl md:text-5xl 
+                    text-gray-800 style-script-regular">
+            Your Salon <br>
+            <span class="italic style-script-regular">at Home</span>
+          </h1>
+
+          <!-- Paragraph -->
+          <p class="mt-3 sm:mt-4 
+                  text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Experience the artistry of professional nails with our handcrafted press-on sets.
+          </p>
+
+          <!-- Buttons -->
+          <div class="mt-4 sm:mt-6 flex flex-wrap gap-3">
+
+            <button class="bg-[#B76E79] text-white 
+                         px-4 sm:px-6 py-2 sm:py-3 
+                         text-sm sm:text-base 
+                         rounded-full shadow-md 
+                         hover:scale-105 transition pompiere-regular font-bold">
+              <a href="{% url 'about' %}">
+                Dive deeper
+              </a>
+            </button>
+
+            <button class="bg-white text-gray-700 
+                         px-4 sm:px-6 py-2 sm:py-3 
+                         text-sm sm:text-base 
+                         rounded-full shadow 
+                         hover:scale-105 transition pompiere-regular font-bold">
+              <a href="{% url 'product' %}">
+                View Lookbook
+              </a>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-0 w-full h-24 
+            bg-gradient-to-b from-transparent to-white/60 
+            backdrop-blur-xl">
+  </div>
+
+
+ <!------------------------ About section -------------------------->
+  <div id="about" class="w-full bg-gradient-to-br from-[#fff1f5] via-[#ffe4ec] to-[#f8cdda] py-16 px-4 sm:px-6 md:px-12">
+
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
+
+      <!-- LEFT: TEXT -->
+      <div class="md:w-1/2 text-center md:text-left">
+        <h1 class="style-script-regular font-bold text-3xl text-gray-800 sm:text-4xl md:text-5xl mb-6">
+          Our Story
+        </h1>
+        <p class="text-xl sm:text-xl md:text-2xl pompiere-regular text-gray-800  font-bold">
+          At Veloura Nails, we believe that beauty lies in the details. Our brand is dedicated to creating
+          premium, handcrafted press-on nails that blend elegance, comfort, and individuality. Each design is
+          thoughtfully curated to reflect modern trends while maintaining a timeless charm.
+        </p>
+      </div>
+
+      <!-- RIGHT: IMAGES -->
+      <div class="hidden md:flex md:w-1/2 relative h-[450px] justify-center items-center">
+        <img src="{% static 'images/about1.jpg' %}" alt="nails"
+          class="absolute top-6 left-0 w-44 sm:w-52 md:w-56 h-[220px] object-cover rounded-2xl shadow-md rotate-[-6deg] z-10 hover:scale-110 hover:z-50 transition duration-300">
+        <img src="{% static 'images/about3.jpg' %}" alt="nails"
+          class="absolute bottom-0 left-4 w-48 sm:w-56 md:w-60 h-[240px] object-cover rounded-2xl shadow-lg rotate-[-10deg] z-30 hover:scale-110 hover:z-50 transition duration-300">
+        <img src="{% static 'images/about2.jpg' %}" alt="nails"
+          class="absolute top-6 left-1/2 -translate-x-1/2 w-44 sm:w-52 md:w-56 h-[220px] object-cover rounded-2xl shadow-md rotate-[8deg] z-20 hover:scale-110 hover:z-50 transition duration-300">
+        <img src="{% static 'images/about4.jpg' %}" alt="nails"
+          class="absolute bottom-0 w-48 sm:w-56 md:w-60 h-[240px] object-cover rounded-2xl shadow-lg rotate-[-8deg] z-40 hover:scale-110 hover:z-50 transition duration-300">
+      </div>
+
+      <!-- MOBILE -->
+      <div class="grid grid-cols-2 gap-3 w-full md:hidden">
+        <img src="{% static 'images/about1.jpg' %}" alt="nails" class="w-full h-36 object-cover rounded-2xl shadow-md hover:scale-105 transition duration-300">
+        <img src="{% static 'images/about2.jpg' %}" alt="nails" class="w-full h-36 object-cover rounded-2xl shadow-md hover:scale-105 transition duration-300">
+        <img src="{% static 'images/about3.jpg' %}" alt="nails" class="w-full h-36 object-cover rounded-2xl shadow-md hover:scale-105 transition duration-300">
+        <img src="{% static 'images/about4.jpg' %}" alt="nails" class="w-full h-36 object-cover rounded-2xl shadow-md hover:scale-105 transition duration-300">
+      </div>
+
+    </div>
+  </div>
+
+  <section class="veloura-section">
+
+    <div class="section-header">
+      
+        <div>
+            <h2>Luxury Nails & Nail Products  Collections</h2>
+            <p>Discover your next signature look</p>
+        </div>
+
+        <div class="arrow-container">
+            <button class="arrow" id="prevBtn">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <button class="arrow" id="nextBtn">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <div class="slider" id="slider">
+      {% for product in products %}
+        <div class="card">
+            <img src="{{  product.product_image.url }}" alt="{{ product.product_name }}">
+            <div class="overlay"></div>
+
+            <div class="content">
+                <h3>{{ product.product_name}}</h3>
+                <p> Product By := {{ product.seller.shop_name }}</p>
+
+                <div class="btn-group">
+                   <a href="{% url 'productdetail' product.id %}">
+                    <button class="shop-btn">View Product</button>
+                    <button class="wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/glossy.jpg' %}" alt="">
+            <div class="overlay"></div>
+
+            <div class="content">
+                <h3>Glossy Nails</h3>
+                <p>Premium shine finish</p>
+
+                <div class="btn-group">
+                    <button class="shop-btn">Shop Now</button>
+                    <button class="wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+
+<h3>No Products Available</h3>
+
+{% endfor %}
+
+
+
+</section>
+
+  <!------------------ Most loved nails ----------------->
+
+
+  <div class="most_loved w-full h-full bg-gradient-to-br from-purple-50 via-blue-50 to-pink-100">
+    <div class="page-wrap">
+
+      <div class="header">
+        <div>
+          <h2>Curated Finishes</h2>
+          <p>Find the perfect mood for your fingertips.</p>
+        </div>
+        <a href="{% url 'product' %}" class="explore-btn">Explore All →</a>
+      </div>
+
+      <div class="scroll-spacer">
+        <p>↓ scroll down to explore</p>
+      </div>
+
+      <div class="stack-wrap">
+        <div class="nail-stack" id="stack">
+
+          <div class="nail-card">
+            <img src="{% static 'images/awsome1.jpg' %}" alt="Blush Radiance">
+            <div class="card-footer">
+              <div class="card-pill bg-gradient-to-br from-purple-200 via-blue-200 to-pink-300">
+                <p>Blush Radiance</p>
+                <span>Glossy Almond</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nail-card">
+            <img src="{% static 'images/awsome2.jpg' %}" alt="Velvet Earth">
+            <div class="card-footer">
+              <div class="card-pill bg-gradient-to-br from-purple-200 via-blue-200 to-pink-300">
+                <p>Velvet Earth</p>
+                <span>Matte Coffin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nail-card">
+            <img src="{% static 'images/awsome3.jpg' %}" alt="Ivory Whisper">
+            <div class="card-footer">
+              <div class="card-pill bg-gradient-to-br from-purple-200 via-blue-200 to-pink-300">
+                <p>Ivory Whisper</p>
+                <span>Bridal Stiletto</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nail-card">
+            <img src="{% static 'images/awsome4.jpg' %}" alt="Midnight Chrome">
+            <div class="card-footer">
+              <div class="card-pill bg-gradient-to-br from-purple-200 via-blue-200 to-pink-300">
+                <p>Midnight Chrome</p>
+                <span>Reflective Squoval</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="hint">Scroll up to explore finishes</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-pink-50 min-h-screen p-6 md:p-10 lg:p-14">
+    <section class="max-w-7xl mx-auto">
+
+
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-auto">
+
+        <!-- Card 1 -->
+        <div class="relative rounded-3xl overflow-hidden sm:col-span-2 lg:col-span-2 min-h-[300px] md:min-h-[340px] group">
+          <img src="{% static 'images/section2.jpg' %}" alt="Artisan Process"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-br from-black/50 via-black/20 to-transparent transition duration-500 group-hover:from-black/60"></div>
+          <div class="relative z-10 p-8 md:p-10 flex flex-col justify-end h-full min-h-[300px]">
+            <h2 class="text-3xl md:text-4xl text-white font-semibold mb-3 leading-tight transition duration-300 group-hover:translate-y-[-4px]">The Artisan Process</h2>
+            <p class="text-white/80 text-sm md:text-base max-w-sm mb-5 leading-relaxed">
+              Each set is hand-painted by master technicians to ensure salon-quality precision in every detail.
+            </p>
+            <a href="{% url 'about' %}"
+              class="text-white text-xs uppercase tracking-widest border-b border-white/60 pb-0.5 w-fit hover:border-white transition-all duration-200 hover:tracking-widest">
+              Read Our Story
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-3xl bg-purple-50 border border-purple-100 flex flex-col items-center justify-center text-center p-8 md:p-10 min-h-[260px] hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <div class="mb-5 transition duration-300 hover:scale-110">
+            <svg class="w-9 h-9 text-purple-700 mx-auto" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.5 2 3 7 3 12c0 4.5 3.5 8 9 10 5.5-2 9-5.5 9-10 0-5-3.5-10-9-10z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20" />
+            </svg>
+          </div>
+          <h3 class="text-2xl md:text-3xl text-purple-950 font-semibold mb-3">Sustainably Sourced</h3>
+          <p class="text-purple-800/70 text-sm md:text-base leading-relaxed max-w-xs">
+            Eco-friendly materials that respect the planet and your skin.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-3xl bg-pink-100 border border-pink-200 flex flex-col items-center justify-center text-center p-8 md:p-10 min-h-[260px] hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <div class="mb-5">
+            <svg class="w-8 h-8 text-fuchsia-700 mx-auto transition duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12.5L13 2z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl md:text-3xl text-fuchsia-950 font-semibold mb-3">10-Minute Salon</h3>
+          <p class="text-fuchsia-900/60 text-sm md:text-base leading-relaxed max-w-xs">
+            Flawless nails in minutes with our patented bond technology.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="rounded-3xl bg-purple-100/70 border border-purple-200/60 flex flex-col justify-center p-8 md:p-10 min-h-[260px] hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <h3 class="text-3xl md:text-4xl text-purple-950 font-semibold mb-3">Join the Club</h3>
+          <p class="text-purple-800/70 text-sm md:text-base leading-relaxed mb-6 max-w-xs">
+            Exclusive early access to limited edition drops and nail care tips.
+          </p>
+          <div class="flex items-center gap-2">
+            <input type="email" placeholder="Your email"
+              class="flex-1 min-w-0 bg-white border border-purple-200 rounded-full px-4 py-2.5 text-sm text-purple-900 placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition" />
+            <button
+              class="bg-purple-800 hover:bg-purple-900 transition-all duration-200 text-white text-sm font-medium rounded-full px-5 py-2.5 whitespace-nowrap hover:scale-105 active:scale-95">
+              Join
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="rounded-3xl overflow-hidden min-h-[260px] group">
+          <img src="{% static 'images/section1.jpg' %}" alt="Nail Swatches"
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            style="min-height: 260px;" />
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+
+
+  {% include 'footer.html' %}
+ 
+ 
+
+  <script>
+    /* ── MOBILE MENU ── */
+    const menuBtn = document.getElementById("menu-btn");
+    const closeBtn = document.getElementById("close-btn");
+    const menu = document.getElementById("mobile-menu");
+
+    menuBtn.addEventListener("click", () => menu.classList.remove("translate-x-full"));
+    closeBtn.addEventListener("click", () => menu.classList.add("translate-x-full"));
+
+    /* ── STACK INTERSECTION (original) ── */
+    const stack = document.getElementById('stack');
+    const hint  = document.getElementById('hint');
+
+    const stackObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.intersectionRatio >= 0.75) {
+          stack.classList.add('fanned');
+          hint.classList.add('hidden');
+        } else {
+          stack.classList.remove('fanned');
+          hint.classList.remove('hidden');
+        }
+      });
+    }, { threshold: [0, 0.75] });
+
+    stackObserver.observe(stack);
+
+    /* ── SCROLL-REVEAL (IntersectionObserver) ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          /* optional: stop observing once revealed */
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    /* About section text */
+    document.querySelectorAll('#about h1, #about p').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* Curated cards & heading */
+    document.querySelectorAll('#curated .grid > div, #curated h2').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* Bento grid cards */
+    document.querySelectorAll('.bg-pink-50 .rounded-3xl').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    const slider = document.getElementById('slider');
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+    slider.scrollBy({
+        left: 320,
+        behavior: 'smooth'
+    });
+});
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+    slider.scrollBy({
+        left: -320,
+        behavior: 'smooth'
+    });
+});
+  </script>
+</body>
+
+</html>

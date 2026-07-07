@@ -1,0 +1,196 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Veloura Nails - Secure Checkout</title>
+    <!-- Google Fonts: Playfair Display for heading, Inter for UI -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration for brand colors -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                plum: "#8c2362",
+                gold: "#d4a373",
+                blush: "#f5e1da",
+              },
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Custom CSS for specific glassmorphism and background effects -->
+    <style data-purpose="custom-effects">
+      .glass-card {
+        background: rgba(15, 15, 15, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .bg-gradient-brand {
+        background: linear-gradient(135deg, #8c2362 0%, #d4a373 100%);
+      }
+
+      .background-zoom-fix {
+        background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA0PSzzENe6z72XUlIGFkRP5AOnBpRbuR5xE6aHcsomKEt3xBmTQX_9vMZ0bCTDEFaLKl3TLxX9dFF9kjSPS84H52fCX_mexzoD7FVuRylItRj18wLyeuCveU7oOcGnE9cJf27dJBnbvXcO0fhQRc57t-VB4F5aX37VqqMS7wgJeusFa0yKykM8MI-TUpDHZwo0x7Qn56Co0O3mJrM5HpUczPlw-D6d0KyH8HZeO9IBQSvS1JnSSUkN39K8LpHgymWYAG4BjDLI880");
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased bg-stone-900 ">
+    <!-- BEGIN: Main Checkout Screen -->
+    <main
+      class="relative h-screen w-full flex items-center justify-center background-zoom-fix"
+    >
+      <!-- Dark overlay to ensure text contrast over the background image -->
+      <div class="absolute inset-0 bg-black/30 pointer-events-none"></div>
+      <!-- BEGIN: Central Payment Card -->
+      <section
+        class="relative z-10 w-full max-w-lg mx-4 px-8 py-12 rounded-3xl glass-card text-center shadow-2xl"
+        data-purpose="payment-gateway-card"
+        style="
+          background: rgba(248, 232, 241, 0.85);
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(140, 35, 98, 0.1);
+        "
+      >
+        <!-- Brand Identity / Optional Logo Placeholder -->
+        <div class="mb-8">
+        
+          <div class="h-[1px] w-12 bg-brand-gold mx-auto mt-2"></div>
+        </div>
+        <!-- Main Heading -->
+        <header class="mb-6">
+          <h1
+            class="text-white font-serif text-3xl md:text-4xl leading-tight"
+            style="color: rgb(140, 35, 98)"
+          >
+            Secure Payment Gateway
+          </h1>
+          <p
+            class="text-gray-300 mt-4 text-sm md:text-base px-4"
+            style="color: rgb(109, 27, 77)"
+          >
+            Complete your luxury nail experience with a single click.
+          </p>
+        </header>
+        <!-- Action Button -->
+        <div class="mt-10 mb-8" data-purpose="payment-action">
+          <button
+            class="bg-gradient-brand text-white font-semibold py-4 px-10 rounded-full shadow-lg hover:scale-105 transition-transform duration-300 active:scale-95 w-full max-w-xs mx-auto flex items-center justify-center gap-2"
+            id="razorpay-button"
+          >
+            <span class="">Pay with Razorpay</span>
+            <svg
+              class="h-5 w-5"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                clip-rule="evenodd"
+                d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                fill-rule="evenodd"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <!-- BEGIN: Trust Badges -->
+        <!-- END: Trust Badges -->
+      </section>
+      <!-- END: Central Payment Card -->
+    </main>
+    <!-- END: Main Checkout Screen -->
+    <script data-purpose="interaction-handlers">
+      // Visual feedback for the button
+      document
+        .getElementById("razorpay-button")
+        .addEventListener("click", function () {
+          this.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Processing...
+      `;
+          // Logic for Razorpay integration would go here
+        });
+    </script>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+      document.getElementById("razorpay-button").onclick = function (e) {
+       var options = {
+    key: "{{ razorpay_key }}",
+    amount: "{{ payment.amount }}",
+    currency: "INR",
+    name: "Veloura Nails",
+    description: "Luxury Nail Products",
+    order_id: "{{ payment.id }}",
+
+    handler: function (response) {
+
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "{% url 'payment_success' %}";
+
+        var csrf = document.createElement("input");
+        csrf.type = "hidden";
+        csrf.name = "csrfmiddlewaretoken";
+        csrf.value = "{{ csrf_token }}";
+
+        var payment_id = document.createElement("input");
+        payment_id.type = "hidden";
+        payment_id.name = "razorpay_payment_id";
+        payment_id.value = response.razorpay_payment_id;
+
+        var order_id = document.createElement("input");
+        order_id.type = "hidden";
+        order_id.name = "razorpay_order_id";
+        order_id.value = response.razorpay_order_id;
+
+        form.appendChild(csrf);
+        form.appendChild(payment_id);
+        form.appendChild(order_id);
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+
+    prefill: {
+        name: "{{ request.user.first_name }}",
+        email: "{{ request.user.email }}"
+    },
+
+    theme: {
+        color: "#8c2362"
+    }
+};
+
+        var rzp = new Razorpay(options);
+        rzp.open();
+
+        e.preventDefault();
+      };
+    </script>
+  </body>
+</html>
+
+{% endblock %}

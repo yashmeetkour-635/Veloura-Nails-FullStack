@@ -1,0 +1,154 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Veloura Nails</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Princess+Sofia&display=swap"
+    rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Princess+Sofia&family=Style+Script&display=swap"
+    rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Pompiere&family=Princess+Sofia&family=Style+Script&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+ 
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  {% include 'header.html' %}
+
+  <!-- CONTENT -->
+  {% block content %}
+  {% endblock %}
+
+  <!-- FOOTER -->
+  {% include 'footer.html' %}
+
+  <!-- ALL JAVASCRIPT HERE -->
+  <script>
+
+    /* MOBILE MENU */
+
+    const menuBtn = document.getElementById("menu-btn");
+    const closeBtn = document.getElementById("close-btn");
+    const menu = document.getElementById("mobile-menu");
+
+    if(menuBtn){
+
+      menuBtn.addEventListener("click", () => {
+
+        menu.classList.remove("translate-x-full");
+
+      });
+
+    }
+
+    if(closeBtn){
+
+      closeBtn.addEventListener("click", () => {
+
+        menu.classList.add("translate-x-full");
+
+      });
+
+    }
+
+    /* STACK INTERSECTION */
+
+    const stack = document.getElementById('stack');
+    const hint = document.getElementById('hint');
+
+    if(stack){
+
+      const stackObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.intersectionRatio >= 0.75) {
+
+            stack.classList.add('fanned');
+
+            if(hint){
+              hint.classList.add('hidden');
+            }
+
+          } else {
+
+            stack.classList.remove('fanned');
+
+            if(hint){
+              hint.classList.remove('hidden');
+            }
+
+          }
+
+        });
+
+      }, { threshold: [0, 0.75] });
+
+      stackObserver.observe(stack);
+
+    }
+
+    /* SCROLL REVEAL */
+
+    const revealObserver = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('#about h1, #about p').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    document.querySelectorAll('#curated .grid > div, #curated h2').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    document.querySelectorAll('.bg-pink-50 .rounded-3xl').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+  
+
+  </script>
+
+</body>
+</html>
